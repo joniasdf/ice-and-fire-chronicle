@@ -3,42 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jään ja tulen kronikka | Chronicles of Ice & Fire v3.0</title>
+  <title>Jään ja tulen kronikka — aikajana, kartta ja sukupuut</title>
+  <meta name="description" content="Suomenkielinen kronikka Tulen ja jään laulusta: aikajana, Westerosin kartta, sukupuut, lohikäärmeet ja teokset. Game of Thrones ja House of the Dragon." />
+  <meta name="theme-color" content="#07080d" />
+  <link rel="canonical" href="https://joniasdf.github.io/ice-and-fire-chronicle/" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="Jään ja tulen kronikka" />
+  <meta property="og:description" content="Aikajana, sukupuut ja kartta — Tulen ja jään laulu, Game of Thrones ja House of the Dragon." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fi_FI" />
+  <meta property="og:url" content="https://joniasdf.github.io/ice-and-fire-chronicle/" />
+  <meta property="og:image" content="https://joniasdf.github.io/ice-and-fire-chronicle/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Jään ja tulen kronikka" />
+  <meta name="twitter:description" content="Aikajana, sukupuut ja kartta Westerosista ja Essosista." />
+  <meta name="twitter:image" content="https://joniasdf.github.io/ice-and-fire-chronicle/assets/og.png" />
 
   <!-- Google Fonts: Cinzel Decorative, Cinzel, Cormorant Garamond & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            obsidian: '#0b0c10',
-            slateValyrian: '#14161f',
-            surface: '#171a26',
-            surfaceHover: '#1f2436',
-            borderDark: '#262d42',
-            valyrian: '#d4af37',
-            valyrianBright: '#f3d078',
-            crimson: '#9b1c24',
-            stark: '#7eb8da',
-            emeraldMedia: '#10b981',
-          },
-          fontFamily: {
-            decorative: ['Cinzel Decorative', 'Cinzel', 'serif'],
-            cinzel: ['Cinzel', 'serif'],
-            serifBody: ['Cormorant Garamond', 'serif'],
-            inter: ['Inter', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
 
   <style>
     html {
@@ -177,29 +163,30 @@
       box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
     }
   </style>
+  <link rel="stylesheet" href="assets/tailwind.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="assets/crests.js"></script>
 </head>
 <body class="text-slate-200 antialiased selection:bg-valyrian/30 selection:text-valyrianBright relative">
+  <a class="skip-link" href="#main">Siirry sisältöön</a>
 
   <!-- AMBIENT PARTICLE CANVAS -->
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
 
   <!-- ==================== STICKY HEADER ==================== -->
-  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-lg border-b border-valyrian/25 shadow-xl shadow-black/60">
+  <header class="site-header sticky top-0 z-40 backdrop-blur-lg shadow-xl shadow-black/60">
     <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
 
       <!-- Brand -->
       <div class="flex items-center gap-2.5 cursor-pointer group" onclick="switchView('tree')">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-crimson/85 via-obsidian to-valyrian/35 border border-valyrian/60 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
-          <svg class="w-5 h-5 text-valyrianBright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L14.8 8.2L21 9.2L16.5 13.8L17.6 20L12 17L6.4 20L7.5 13.8L3 9.2L9.2 8.2L12 2Z" />
-            <circle cx="12" cy="12" r="2.2" fill="currentColor" />
-          </svg>
+        <div class="w-11 h-11 rounded-full border border-valyrian/70 bg-[#14080c] flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+          <img src="assets/favicon.svg" width="40" height="40" alt="" />
         </div>
         <div>
           <h1 id="app-title" class="font-decorative text-xs sm:text-base font-bold tracking-wider text-valyrianBright title-glow leading-tight">
             Jään ja tulen kronikka
           </h1>
-          <p id="app-subtitle" class="text-[10px] text-slate-400 tracking-wide">v3.0 · Westeros & Essos</p>
+          <p id="app-subtitle" class="text-[10px] text-slate-400 tracking-wide">Aikajana, kartta ja sukupuut</p>
         </div>
       </div>
 
@@ -209,7 +196,8 @@
         <div class="relative">
           <input
             id="global-search"
-            type="text"
+            type="search"
+            aria-label="Haku"
             autocomplete="off"
             class="w-28 sm:w-40 bg-slateValyrian border border-borderDark focus:border-valyrian/70 rounded-lg pl-7 pr-2.5 py-1.5 text-xs text-slate-200 placeholder-slate-500 outline-none transition-all"
             placeholder="Hae..."
@@ -224,12 +212,13 @@
         <select
           id="spoiler-shield-select"
           onchange="setSpoilerShield(this.value)"
-          class="bg-slateValyrian border border-crimson/50 hover:border-valyrian/60 rounded-lg px-2 py-1.5 text-[11px] font-medium text-slate-200 outline-none cursor-pointer max-w-[130px] sm:max-w-[175px]"
+          class="bg-slateValyrian border border-crimson/50 hover:border-valyrian/60 rounded-lg px-2 py-1.5 text-[11px] font-medium text-slate-200 outline-none cursor-pointer max-w-[7.5rem] sm:max-w-none"
           title="Spoiler Shield"
         ></select>
 
         <!-- Maester's Chain Badge -->
         <button
+          id="btn-chain"
           onclick="switchView('quiz')"
           class="flex items-center gap-1 bg-slateValyrian hover:bg-surfaceHover border border-valyrian/40 rounded-lg px-2 py-1.5 text-[11px] font-semibold text-valyrianBright transition-all"
           title="Mestarin ketju / Maester's Chain"
@@ -240,7 +229,7 @@
 
         <!-- Ambient Mode Toggle -->
         <button
-          onclick="toggleAmbientMode()"
+          id="ambient-toggle" onclick="toggleAmbientMode()"
           class="flex items-center gap-1 bg-slateValyrian hover:bg-surfaceHover border border-borderDark rounded-lg px-2 py-1.5 text-xs text-slate-200 transition-all"
           title="Kipinät / Lumisade"
         >
@@ -259,7 +248,7 @@
 
         <!-- FI / EN Toggle -->
         <button
-          onclick="toggleLanguage()"
+          id="btn-lang" onclick="toggleLanguage()"
           class="flex items-center gap-0.5 bg-slateValyrian hover:bg-surfaceHover border border-valyrian/45 rounded-lg px-1.5 py-1 text-[11px] font-bold text-valyrian transition-all"
         >
           <span id="lang-fi" class="px-1.5 py-0.5 rounded">FI</span>
@@ -269,7 +258,7 @@
       </div>
 
       <!-- 7-Tab Navigation -->
-      <nav class="flex items-center bg-slateValyrian/95 border border-valyrian/20 rounded-xl p-1 gap-1 order-3 xl:order-2 w-full xl:w-auto overflow-x-auto">
+      <nav aria-label="Osastot" class="flex items-center bg-slateValyrian/95 border border-valyrian/20 rounded-xl p-1 gap-1 order-3 xl:order-2 w-full xl:w-auto overflow-x-auto">
         <button id="tab-tree" onclick="switchView('tree')" class="nav-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all"></button>
         <button id="tab-map" onclick="switchView('map')" class="nav-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all"></button>
         <button id="tab-family" onclick="switchView('family')" class="nav-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all"></button>
@@ -282,7 +271,7 @@
   </header>
 
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="relative z-10 max-w-[1440px] mx-auto px-3 sm:px-6 py-6 pb-24">
+  <main id="main" class="relative z-10 max-w-[1440px] mx-auto px-3 sm:px-6 py-6 pb-16">
 
     <!-- ==================== VIEW 1: TIMELINE & CAUSALITY ==================== -->
     <section id="view-tree" class="space-y-6">
@@ -302,6 +291,8 @@
           </div>
         </div>
       </div>
+
+      <div id="house-strip" class="house-strip"></div>
 
       <!-- Era Quick Jump -->
       <div class="glass-panel rounded-xl p-2.5 overflow-x-auto">
@@ -346,8 +337,8 @@
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <div class="flex items-center bg-obsidian border border-borderDark rounded-lg p-1 gap-1">
-            <button onclick="zoomMap(1.2)" class="px-2.5 py-1 rounded hover:bg-surfaceHover text-xs font-bold text-valyrian">+</button>
-            <button onclick="zoomMap(0.83)" class="px-2.5 py-1 rounded hover:bg-surfaceHover text-xs font-bold text-valyrian">−</button>
+            <button id="btn-map-in" type="button" onclick="zoomMap(1.2)" class="px-2.5 py-1 rounded hover:bg-surfaceHover text-xs font-bold text-valyrian">+</button>
+            <button id="btn-map-out" type="button" onclick="zoomMap(0.83)" class="px-2.5 py-1 rounded hover:bg-surfaceHover text-xs font-bold text-valyrian">−</button>
             <button onclick="resetMapZoom()" id="btn-map-reset" class="px-2.5 py-1 rounded hover:bg-surfaceHover text-[11px] text-slate-300"></button>
           </div>
         </div>
@@ -356,64 +347,84 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <!-- SVG Map -->
         <div class="lg:col-span-8 glass-panel rounded-2xl p-2 sm:p-3 overflow-hidden space-y-3">
-          <div class="w-full overflow-hidden rounded-xl bg-[#070a12] border border-valyrian/25 relative" style="aspect-ratio: 16 / 10;">
-            <svg id="westeros-map-svg" viewBox="0 0 1000 620" class="w-full h-full select-none transition-transform duration-300 ease-out" style="transform-origin: center center;">
+          <div id="map-viewport" class="w-full overflow-hidden rounded-xl border border-valyrian/30 relative" style="aspect-ratio: 16 / 10;">
+            <svg id="westeros-map-svg" viewBox="0 0 1000 620" class="w-full h-full select-none" style="transform-origin: 0 0;">
               <defs>
-                <radialGradient id="oceanGrad" cx="50%" cy="48%" r="65%">
-                  <stop offset="0%" stop-color="#111a2c" />
-                  <stop offset="65%" stop-color="#0a0f1c" />
+                <radialGradient id="oceanGrad" cx="42%" cy="46%" r="75%">
+                  <stop offset="0%" stop-color="#16304a" />
+                  <stop offset="55%" stop-color="#0c1828" />
                   <stop offset="100%" stop-color="#05070d" />
                 </radialGradient>
-                <linearGradient id="landWesteros" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#1e293b" />
-                  <stop offset="30%" stop-color="#1c222e" />
-                  <stop offset="68%" stop-color="#221e1a" />
-                  <stop offset="100%" stop-color="#2b2118" />
+                <linearGradient id="landWesteros" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2a3b52" />
+                  <stop offset="22%" stop-color="#3d5164" />
+                  <stop offset="48%" stop-color="#3c4a38" />
+                  <stop offset="72%" stop-color="#5a4e34" />
+                  <stop offset="100%" stop-color="#7a5340" />
                 </linearGradient>
-                <linearGradient id="landEssos" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#231f1a" />
-                  <stop offset="55%" stop-color="#2a2019" />
-                  <stop offset="100%" stop-color="#1d1816" />
-                </linearGradient>
+                <radialGradient id="landEssos" cx="68%" cy="72%" r="70%">
+                  <stop offset="0%" stop-color="#6a3028" />
+                  <stop offset="32%" stop-color="#6d5636" />
+                  <stop offset="100%" stop-color="#3a3228" />
+                </radialGradient>
+                <filter id="landShadow" x="-8%" y="-8%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#000" flood-opacity="0.55"/>
+                </filter>
               </defs>
-
               <rect width="1000" height="620" fill="url(#oceanGrad)" />
-              <g stroke="#d4af37" stroke-opacity="0.07" stroke-width="0.8">
-                <line x1="0" y1="155" x2="1000" y2="155" />
-                <line x1="0" y1="310" x2="1000" y2="310" />
-                <line x1="0" y1="465" x2="1000" y2="465" />
-                <line x1="250" y1="0" x2="250" y2="620" />
-                <line x1="500" y1="0" x2="500" y2="620" />
-                <line x1="750" y1="0" x2="750" y2="620" />
+              <g fill="none" stroke="#7eb8da" stroke-opacity="0.08" stroke-width="1">
+                <path d="M40 180 C 120 170, 200 190, 280 176" />
+                <path d="M60 420 C 150 400, 240 430, 320 410" />
+                <path d="M430 520 C 560 500, 700 540, 900 510" />
               </g>
-
-              <!-- Westeros -->
-              <path d="M 165 30 L 315 24 L 350 65 L 330 115 L 342 175 L 312 225 L 368 258 L 358 310 L 325 335 L 366 378 L 355 435 L 385 485 L 362 548 L 285 572 L 195 568 L 155 512 L 182 455 L 145 395 L 172 342 L 152 292 L 185 245 L 148 188 L 170 115 L 145 65 Z"
-                    fill="url(#landWesteros)" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1.6" />
-              <!-- Iron Islands & Dragonstone -->
-              <circle cx="148" cy="318" r="7" fill="#1e2430" stroke="#d4af37" stroke-opacity="0.55" />
-              <ellipse cx="386" cy="368" rx="10" ry="6" fill="#271c22" stroke="#d4af37" stroke-opacity="0.6" />
-
-              <!-- Essos -->
-              <path d="M 525 185 L 625 170 L 745 185 L 895 165 L 975 190 L 985 455 L 915 490 L 820 475 L 775 515 L 710 478 L 650 515 L 595 455 L 545 430 L 505 385 L 535 335 L 500 285 L 530 235 Z"
-                    fill="url(#landEssos)" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1.6" />
-
-              <!-- The Wall -->
-              <line x1="175" y1="88" x2="332" y2="84" stroke="#7eb8da" stroke-width="4" stroke-linecap="round" />
-              <line x1="175" y1="88" x2="332" y2="84" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="6 4" />
-
-              <!-- Continent Labels -->
-              <g font-family="Cinzel, serif" fill="#d4af37" fill-opacity="0.38" letter-spacing="4" text-anchor="middle">
-                <text x="255" y="135" font-size="11" fill="#7eb8da" fill-opacity="0.5">THE NORTH</text>
-                <text x="260" y="340" font-size="13">WESTEROS</text>
-                <text x="735" y="315" font-size="15">ESSOS</text>
-                <text x="442" y="295" font-size="10" font-style="italic" transform="rotate(-78 442 295)">THE NARROW SEA</text>
+              <g font-family="Cinzel, serif" fill="#d4af37" opacity="0.28" letter-spacing="3">
+                <text id="label-north" x="300" y="132" font-size="11" fill="#bae6fd">POHJOINEN</text>
+                <text id="label-westeros" x="214" y="430" font-size="18" text-anchor="middle">WESTEROS</text>
+                <text id="label-essos" x="760" y="250" font-size="20" text-anchor="middle">ESSOS</text>
+                <text id="label-dorne" x="300" y="520" font-size="11">DORNE</text>
+                <text id="label-narrow" x="430" y="300" font-size="10" fill="#e7e5e4" transform="rotate(-72 430 300)">KAPEA MERI</text>
+                <text id="label-scale" x="24" y="600" font-size="10" letter-spacing="1" fill="#a8a29e">Kaavio · ei mittakaavassa</text>
               </g>
-
-              <!-- Animated Campaign Routes Layer -->
+              <g filter="url(#landShadow)">
+                <path d="M 190 42 L 230 24 L 280 20 L 330 32 L 352 64 L 340 110 L 360 160 L 338 210 L 348 245 L 372 275 L 380 305 L 350 325 L 330 345 L 300 358 L 330 385 L 365 410 L 350 450 L 378 495 L 352 535 L 330 562 L 280 570 L 230 552 L 190 530 L 158 490 L 196 455 L 160 415 L 184 375 L 152 345 L 176 305 L 160 265 L 184 215 L 162 155 L 184 95 L 172 55 Z" fill="url(#landWesteros)" stroke="#e7c56a" stroke-opacity="0.55" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M 500 145 L 570 125 L 680 138 L 800 120 L 910 142 L 975 180 L 992 250 L 955 310 L 988 365 L 930 415 L 870 395 L 835 450 L 790 415 L 825 505 L 730 535 L 675 488 L 630 440 L 555 425 L 505 370 L 545 310 L 498 250 L 520 185 Z" fill="url(#landEssos)" stroke="#e7c56a" stroke-opacity="0.5" stroke-width="1.4" stroke-linejoin="round"/>
+              </g>
+              <g aria-hidden="true">
+                <g transform="translate(200,150)" fill="#1f3d32"><path d="M6 14 L0 14 L6 2 L12 14 Z"/><rect x="5" y="14" width="2" height="3" fill="#3f2a1d"/></g><g transform="translate(214,168)" fill="#1f3d32"><path d="M6 14 L0 14 L6 2 L12 14 Z"/><rect x="5" y="14" width="2" height="3" fill="#3f2a1d"/></g><g transform="translate(198,188)" fill="#1f3d32"><path d="M6 14 L0 14 L6 2 L12 14 Z"/><rect x="5" y="14" width="2" height="3" fill="#3f2a1d"/></g><g transform="translate(220,128)" fill="#1f3d32"><path d="M6 14 L0 14 L6 2 L12 14 Z"/><rect x="5" y="14" width="2" height="3" fill="#3f2a1d"/></g><g transform="translate(188,118)" fill="#1f3d32"><path d="M6 14 L0 14 L6 2 L12 14 Z"/><rect x="5" y="14" width="2" height="3" fill="#3f2a1d"/></g>
+                <path d="M198 88 L203.0 68 L208 88 Z" fill="#243044" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="0.6"/><path d="M214 106 L219.0 86 L224 106 Z" fill="#243044" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="0.6"/><path d="M186 118 L191.0 98 L196 118 Z" fill="#243044" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="0.6"/><path d="M352 278 L357.0 258 L362 278 Z" fill="#243044" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="0.6"/><path d="M366 296 L371.0 276 L376 296 Z" fill="#243044" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="0.6"/><path d="M348 308 L353.0 288 L358 308 Z" fill="#243044" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="0.6"/>
+                <g stroke="#7eb8da" stroke-opacity="0.55" stroke-width="1.2">
+                  <path d="M236 248 C 250 270, 262 292, 292 330" fill="none"/>
+                  <path d="M250 270 C 270 286, 286 300, 304 328" fill="none"/>
+                </g>
+                <g stroke="#c4b5a0" stroke-opacity="0.35">
+                  <path d="M248 246 H270 M252 252 H278 M246 258 H268" />
+                </g>
+                <g fill="#d6b48a" opacity="0.45">
+                  <circle cx="292" cy="556" r="1.4"/><circle cx="304" cy="560" r="1.2"/><circle cx="286" cy="548" r="1.1"/>
+                </g>
+                <g fill="#1c2430" stroke="#d4af37" stroke-opacity="0.7">
+                  <ellipse cx="124" cy="298" rx="8" ry="5"/>
+                  <ellipse cx="140" cy="312" rx="6" ry="4"/>
+                  <ellipse cx="128" cy="322" rx="5" ry="3.5"/>
+                  <ellipse cx="392" cy="358" rx="12" ry="8"/>
+                  <path d="M392 352 L396 360 L388 360 Z" fill="#9b1c24" stroke="none"/>
+                  <ellipse cx="464" cy="194" rx="10" ry="6"/>
+                  <ellipse cx="478" cy="206" rx="7" ry="4"/>
+                  <ellipse cx="454" cy="208" rx="5" ry="3"/>
+                </g>
+              </g>
+              <g>
+                <line x1="192" y1="94" x2="334" y2="88" stroke="#7eb8da" stroke-width="5" stroke-linecap="round"/>
+                <line x1="192" y1="94" x2="334" y2="88" stroke="#ffffff" stroke-width="1.3" stroke-dasharray="7 5"/>
+                <text id="label-wall" x="248" y="78" text-anchor="middle" fill="#e0f2fe" font-family="Cinzel, serif" font-size="9" letter-spacing="2">MUURI</text>
+              </g>
+              <g transform="translate(78 86)" fill="none" stroke="#d4af37" stroke-width="1.2">
+                <circle r="18" opacity="0.8"/>
+                <path d="M0 -13 L3.2 2 L0 0 L-3.2 2 Z" fill="#f3d078" stroke="none"/>
+                <path d="M0 13 L3.2 -1 L0 0 L-3.2 -1 Z" fill="#7eb8da" stroke="none"/>
+                <text y="-22" text-anchor="middle" fill="#f3d078" font-size="8" font-family="Cinzel, serif" stroke="none">N</text>
+              </g>
               <g id="map-routes-layer"></g>
-
-              <!-- Location Markers Layer -->
               <g id="map-markers-layer"></g>
             </svg>
           </div>
@@ -456,12 +467,27 @@
       </div>
 
       <!-- Sub-View A: 8-Gen Dynastic Tree -->
-      <div id="family-sub-tree" class="glass-panel rounded-2xl p-4 sm:p-6 overflow-x-auto">
-        <div id="family-canvas" class="relative min-w-[980px] pb-8">
-          <svg id="family-svg" class="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-visible">
-            <g id="family-svg-paths"></g>
-          </svg>
-          <div id="family-rows-container" class="relative z-20 space-y-10"></div>
+      <div id="family-sub-tree" class="glass-panel rounded-2xl p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <div>
+            <div id="family-legend" class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-300"></div>
+            <p id="family-scroll-hint" class="text-[11px] text-slate-400 mt-1"></p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0" role="group" aria-label="Sukupuun zoom">
+            <button type="button" id="btn-family-out" onclick="zoomFamily(0.9)" class="px-2.5 py-1 rounded-lg bg-obsidian border border-borderDark text-valyrian font-bold" aria-label="Loitonna">−</button>
+            <button type="button" id="btn-family-in" onclick="zoomFamily(1.12)" class="px-2.5 py-1 rounded-lg bg-obsidian border border-borderDark text-valyrian font-bold" aria-label="Lähennä">+</button>
+            <button type="button" id="btn-family-fit" onclick="resetFamilyZoom()" class="px-2.5 py-1 rounded-lg bg-obsidian border border-valyrian/40 text-[11px] text-slate-200">Sovita</button>
+          </div>
+        </div>
+        <div id="family-viewport" class="overflow-auto max-h-[78vh] min-h-[280px] rounded-xl">
+          <div id="family-scale-wrap">
+            <div id="family-canvas" class="relative min-w-[1520px] pb-10">
+              <svg id="family-svg" class="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-visible">
+                <g id="family-svg-paths"></g>
+              </svg>
+              <div id="family-rows-container" class="relative z-20 space-y-16"></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -614,17 +640,20 @@
       </div>
     </section>
 
+    <footer class="site-footer">
+      <p>Jään ja tulen kronikka on fanien kokoama visuaalinen opas <em>Tulen ja jään lauluun</em>, televisiosarjoihin ja niihin liittyviin teoksiin. Lohikäärmeiden mitat ovat arvioita, kartta on kaavio, ja katkoviiva sukupuussa tarkoittaa hypättyä sukupolvea. Näppäimet: <kbd>/</kbd> haku, <kbd>Esc</kbd> sulje. Ei HBO:n eikä George R. R. Martinin virallinen julkaisu.</p>
+    </footer>
   </main>
 
   <!-- ==================== RICH EVENT / CHARACTER MODAL ==================== -->
-  <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm" onclick="if(event.target===this) closeModal()">
+  <div id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm" onclick="if(event.target===this) closeModal()">
     <div id="detail-modal-panel" class="w-full max-w-2xl max-h-[90vh] bg-slateValyrian border border-valyrian/40 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
       <div class="flex items-center justify-between px-5 py-4 border-b border-borderDark bg-obsidian/90">
         <div class="flex items-center gap-2.5">
           <span id="modal-badge" class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full"></span>
           <span id="modal-year" class="text-xs font-mono text-valyrianBright font-semibold"></span>
         </div>
-        <button onclick="closeModal()" class="p-1.5 rounded-lg bg-surfaceHover hover:bg-crimson/40 text-slate-300 hover:text-white transition-colors" aria-label="Close">
+        <button id="modal-close" onclick="closeModal()" class="p-1.5 rounded-lg bg-surfaceHover hover:bg-crimson/40 text-slate-300 hover:text-white transition-colors" aria-label="Close">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -642,7 +671,7 @@
     const UI = {
       fi: {
         appTitle: 'Jään ja tulen kronikka',
-        appSubtitle: 'v3.0 · Koko universumin ensyklopedia',
+        appSubtitle: 'Aikajana, kartta ja sukupuut',
         tabTree: 'Aikajana',
         tabMap: 'Kartta & Aikakone',
         tabFamily: 'Sukupuu & Verkosto',
@@ -652,10 +681,10 @@
         tabPosters: 'Julistestudio',
         searchPlaceholder: 'Hae tapahtumaa, lohikäärmettä...',
         noResults: 'Ei hakutuloksia',
-        spoilerAll: '🛡️ Spoilerisuoja: Pois',
-        spoilerHotd: '🛡️ Vain House of the Dragon',
-        spoilerGot4: '🛡️ GoT Kaudet 1–4',
-        spoilerGot6: '🛡️ GoT Kaudet 1–6',
+        spoilerAll: 'Suoja pois',
+        spoilerHotd: 'Vain HotD',
+        spoilerGot4: 'GoT 1–4',
+        spoilerGot6: 'GoT 1–6',
         spoilerClickHint: 'Spoilerisuojattu — klikkaa paljastaaksesi',
         treeHeading: 'Kronologinen syy-seurauspuu (~12 000 BC – 305+ AC)',
         treeDesc: 'Vie hiiri kortin päälle nähdäksesi syy-seurausketjun. Klikkaa korttia tutkiaksesi TV- vs. kirjakaanonin eroja tai hyppää suoraan kartalle.',
@@ -674,14 +703,14 @@
         factionBaratheon: 'Baratheon',
         factionOthers: 'Yövartio / Valkeat kulkijat',
         mapHeading: 'Westerosin & Essosin kartta + Aikakone',
-        mapDesc: 'Liikuta aikajanan liukusäädintä (126 BC – 305 AC) tai paina Play nähdäksesi sotaretket, lohikäärmeiden lennot ja aktiiviset tapahtumat.',
+        mapDesc: 'Lähennä ja raahaa karttaa. Liukusäädin kulkee vuodesta 126 eaa. vuoteen 305 jaa. Aamunkoiton aika on liian varhainen samalle asteikolle.',
         mapReset: 'Nollaa',
         mapEventsHere: 'Tapahtumat tässä sijainnissa',
         mapDragonsHere: 'Lohikäärmeet täällä',
         viewOnMap: 'Näytä kartalla',
         jumpToTimeline: 'Aikajanalle →',
         familyHeading: 'Dynastinen sukupuu & suhdeverkosto',
-        familyDesc: 'Tutki 8 sukupolven verilinjoja tai vaihda fysiikkamallinnettuun suhdeverkostoon ja raahaa hahmoja nähdäksesi liitot ja petokset.',
+        familyDesc: 'Yhtenäinen viiva on suora vanhempi. Katkoviiva ja nimilappu tarkoittavat hypättyä sukupolvea. Suhdeverkostossa hahmoja voi raahata.',
         subTree: 'Dynastinen sukupuu',
         subGraph: 'Suhdeverkosto (Force Graph)',
         graphHint: 'Raahaa hahmoja · Klikkaa tutkiaksesi verkostoa',
@@ -733,7 +762,7 @@
       },
       en: {
         appTitle: 'Chronicles of Ice & Fire',
-        appSubtitle: 'v3.0 · Complete Universe Encyclopedia',
+        appSubtitle: 'Timeline, map and family trees',
         tabTree: 'Timeline',
         tabMap: 'Map & Time Machine',
         tabFamily: 'Family & Graph',
@@ -743,10 +772,10 @@
         tabPosters: 'Poster Studio',
         searchPlaceholder: 'Search events, dragons...',
         noResults: 'No matching results',
-        spoilerAll: '🛡️ Spoiler Shield: Off',
-        spoilerHotd: '🛡️ House of the Dragon Only',
-        spoilerGot4: '🛡️ GoT Seasons 1–4',
-        spoilerGot6: '🛡️ GoT Seasons 1–6',
+        spoilerAll: 'Shield off',
+        spoilerHotd: 'HotD only',
+        spoilerGot4: 'GoT 1–4',
+        spoilerGot6: 'GoT 1–6',
         spoilerClickHint: 'Spoiler protected — click to reveal',
         treeHeading: 'Chronological Cause-and-Effect Tree (~12,000 BC – 305+ AC)',
         treeDesc: 'Hover over any card to trace its causal chain. Click a card to compare Book vs. TV canon or jump directly to its map location.',
@@ -765,14 +794,14 @@
         factionBaratheon: 'Baratheon',
         factionOthers: "Night's Watch / White Walkers",
         mapHeading: 'Interactive Map of Westeros & Essos + Time Machine',
-        mapDesc: 'Drag the timeline slider (126 BC – 305 AC) or press Play to watch animated campaigns, dragon flights, and active historical events.',
+        mapDesc: 'Zoom and drag the map. The slider runs from 126 BC to 305 AC. The Dawn Age is too early for the same scale.',
         mapReset: 'Reset',
         mapEventsHere: 'Events at This Location',
         mapDragonsHere: 'Dragons Tied Here',
         viewOnMap: 'View on Map',
         jumpToTimeline: 'Timeline →',
         familyHeading: 'Dynastic Family Tree & Relationship Graph',
-        familyDesc: 'Explore 8 generations of royal bloodlines or switch to the physics-simulated Relationship Graph to drag characters and filter alliances & betrayals.',
+        familyDesc: 'A solid line is a direct parent. A dashed line with a label skips generations. Drag characters in the relationship graph.',
         subTree: 'Dynastic Family Tree',
         subGraph: 'Relationship Graph (Force)',
         graphHint: 'Drag nodes · Click any character to inspect connections',
@@ -828,23 +857,23 @@
     // 2. LOCATIONS (17+ Westeros & Essos Strongholds)
     // =========================================================================
     const LOCATIONS = {
-      'the-wall': { id: 'the-wall', x: 255, y: 86, region: 'Westeros', house: 'others', name: { fi: 'Muuri / Mustalinna', en: 'The Wall / Castle Black' }, desc: { fi: '8 000 vuotta vanha 210-metrinen jäämuuri, jota Yövartio puolustaa.', en: 'The 700-foot ice barrier built 8,000 years ago and guarded by the Night\'s Watch.' } },
-      'winterfell': { id: 'winterfell', x: 252, y: 158, region: 'Westeros', house: 'stark', name: { fi: 'Talvivaara', en: 'Winterfell' }, desc: { fi: 'Stark-suvun ikivanha linnoitus ja Pohjoisen sydän.', en: 'Ancient seat of House Stark and heart of the North.' } },
-      'pyke': { id: 'pyke', x: 148, y: 318, region: 'Westeros', house: 'others', name: { fi: 'Pyke (Rautasaaret)', en: 'Pyke (Iron Islands)' }, desc: { fi: 'Greyjoy-suvun myrskyinen kalliolinnoitus Rautasaarilla.', en: 'Storm-lashed fortress of House Greyjoy on the Iron Islands.' } },
-      'riverrun': { id: 'riverrun', x: 235, y: 318, region: 'Westeros', house: 'stark', name: { fi: 'Vuolasvirta & Kaksoset', en: 'Riverrun & The Twins' }, desc: { fi: 'Jokimaiden strateginen keskus ja Punaisten häiden näyttämö.', en: 'Strategic heart of the Riverlands and site of the Red Wedding.' } },
-      'eyrie': { id: 'eyrie', x: 318, y: 292, region: 'Westeros', house: 'stark', name: { fi: 'Kotkanpesä', en: 'The Eyrie' }, desc: { fi: 'Arryn-suvun valloittamaton vuoristolinna Laaksossa.', en: 'Impregnable mountain stronghold of House Arryn in the Vale.' } },
-      'harrenhal': { id: 'harrenhal', x: 278, y: 342, region: 'Westeros', house: 'targaryen', name: { fi: 'Harrenhal', en: 'Harrenhal' }, desc: { fi: 'Balerionin polttama jättilinna; Suuren neuvoston 101 AC ja turnajaisten paikka.', en: 'Balerion-scorched megacastle; site of the Great Council of 101 AC and fateful Tourney.' } },
-      'casterly-rock': { id: 'casterly-rock', x: 174, y: 368, region: 'Westeros', house: 'lannister', name: { fi: 'Casterlynkallio', en: 'Casterly Rock' }, desc: { fi: 'Lannister-suvun kultakaivosten päälle louhittu linnoitus.', en: 'Mighty coastal fortress of House Lannister carved into a golden mountain.' } },
-      'kings-landing': { id: 'kings-landing', x: 326, y: 392, region: 'Westeros', house: 'targaryen', name: { fi: 'Kuninkaansatama', en: "King's Landing" }, desc: { fi: 'Seitsemän kuningaskunnan pääkaupunki, Punalinna ja Rautavaltaistuin.', en: 'Capital of the Seven Kingdoms, home to the Red Keep and Iron Throne.' } },
-      'dragonstone': { id: 'dragonstone', x: 386, y: 368, region: 'Westeros', house: 'targaryen', name: { fi: 'Lohikäärmekivi', en: 'Dragonstone' }, desc: { fi: 'Targaryen-suvun tuliperäinen saarilinnoitus ja lohikäärmeiden pesäpaikka.', en: 'Volcanic island citadel of House Targaryen and ancestral dragon roost.' } },
-      'storms-end': { id: 'storms-end', x: 342, y: 452, region: 'Westeros', house: 'baratheon', name: { fi: 'Myrskynpää & Kesäsali', en: "Storm's End & Summerhall" }, desc: { fi: 'Baratheonien linnoitus ja Kesäsalin rauniot, joissa Aegon V kuoli.', en: 'Seat of House Baratheon and Summerhall, where Aegon V perished.' } },
-      'highgarden': { id: 'highgarden', x: 222, y: 458, region: 'Westeros', house: 'tyrell', name: { fi: 'Korkea-aho & Ashford', en: 'Highgarden & Ashford' }, desc: { fi: 'Tyrell-suvun vauras linnoitus ja Ashfordin turnajaiskenttä.', en: 'Prosperous seat of House Tyrell and Ashford Meadow.' } },
-      'oldtown': { id: 'oldtown', x: 184, y: 528, region: 'Westeros', house: 'hightower', name: { fi: 'Vanhakaupunki', en: 'Oldtown' }, desc: { fi: 'Linnoituksen (Citadel) ja Hightower-suvun ikivanha kotikaupunki.', en: 'Oldest city in Westeros, seat of the Citadel and House Hightower.' } },
-      'sunspear': { id: 'sunspear', x: 332, y: 545, region: 'Westeros', house: 'martell', name: { fi: 'Aurinkokeihäs & Ilon torni', en: 'Sunspear & Tower of Joy' }, desc: { fi: 'Martellien Dorne ja Punavuorten Ilon torni.', en: 'Desert realm of House Martell and the Tower of Joy.' } },
-      'braavos': { id: 'braavos', x: 542, y: 215, region: 'Essos', house: 'stark', name: { fi: 'Braavos', en: 'Braavos' }, desc: { fi: 'Rautapankin ja Kasvottomien miesten vapaakaupunki.', en: 'Free City of the Iron Bank and the Faceless Men.' } },
-      'pentos': { id: 'pentos', x: 534, y: 316, region: 'Essos', house: 'targaryen', name: { fi: 'Pentos', en: 'Pentos' }, desc: { fi: 'Kapean meren kauppakaupunki, jossa Daenerys eli maanpaossa.', en: 'Free City across the Narrow Sea where Daenerys lived in exile.' } },
-      'valyria': { id: 'valyria', x: 678, y: 468, region: 'Essos', house: 'targaryen', name: { fi: 'Valyrian rauniot', en: 'Ruins of Valyria' }, desc: { fi: 'Muinaisen lohikäärmevaltakunnan savuavat rauniot (114 BC).', en: 'Smoking ruins of the ancient Valyrian Freehold (114 BC).' } },
-      'meereen': { id: 'meereen', x: 805, y: 418, region: 'Essos', house: 'targaryen', name: { fi: 'Meereen (Orjalahti)', en: "Meereen (Slaver's Bay)" }, desc: { fi: 'Suuri pyramidikaupunki, jonka Daenerys vapautti.', en: 'Great pyramid city liberated and ruled by Daenerys.' } }
+      'the-wall': { id: 'the-wall', x: 248, y: 90, region: 'Westeros', house: 'others', name: { fi: 'Muuri / Mustalinna', en: 'The Wall / Castle Black' }, desc: { fi: '8 000 vuotta vanha 210-metrinen jäämuuri, jota Yövartio puolustaa.', en: 'The 700-foot ice barrier built 8,000 years ago and guarded by the Night\'s Watch.' } },
+      'winterfell': { id: 'winterfell', x: 246, y: 155, region: 'Westeros', house: 'stark', name: { fi: 'Talvivaara', en: 'Winterfell' }, desc: { fi: 'Stark-suvun ikivanha linnoitus ja Pohjoisen sydän.', en: 'Ancient seat of House Stark and heart of the North.' } },
+      'pyke': { id: 'pyke', x: 132, y: 305, region: 'Westeros', house: 'others', name: { fi: 'Pyke (Rautasaaret)', en: 'Pyke (Iron Islands)' }, desc: { fi: 'Greyjoy-suvun myrskyinen kalliolinnoitus Rautasaarilla.', en: 'Storm-lashed fortress of House Greyjoy on the Iron Islands.' } },
+      'riverrun': { id: 'riverrun', x: 228, y: 305, region: 'Westeros', house: 'stark', name: { fi: 'Vuolasvirta & Kaksoset', en: 'Riverrun & The Twins' }, desc: { fi: 'Jokimaiden strateginen keskus ja Punaisten häiden näyttämö.', en: 'Strategic heart of the Riverlands and site of the Red Wedding.' } },
+      'eyrie': { id: 'eyrie', x: 328, y: 278, region: 'Westeros', house: 'stark', name: { fi: 'Kotkanpesä', en: 'The Eyrie' }, desc: { fi: 'Arryn-suvun valloittamaton vuoristolinna Laaksossa.', en: 'Impregnable mountain stronghold of House Arryn in the Vale.' } },
+      'harrenhal': { id: 'harrenhal', x: 268, y: 332, region: 'Westeros', house: 'targaryen', name: { fi: 'Harrenhal', en: 'Harrenhal' }, desc: { fi: 'Balerionin polttama jättilinna; Suuren neuvoston 101 AC ja turnajaisten paikka.', en: 'Balerion-scorched megacastle; site of the Great Council of 101 AC and fateful Tourney.' } },
+      'casterly-rock': { id: 'casterly-rock', x: 168, y: 360, region: 'Westeros', house: 'lannister', name: { fi: 'Casterlynkallio', en: 'Casterly Rock' }, desc: { fi: 'Lannister-suvun kultakaivosten päälle louhittu linnoitus.', en: 'Mighty coastal fortress of House Lannister carved into a golden mountain.' } },
+      'kings-landing': { id: 'kings-landing', x: 312, y: 378, region: 'Westeros', house: 'targaryen', name: { fi: 'Kuninkaansatama', en: "King's Landing" }, desc: { fi: 'Seitsemän kuningaskunnan pääkaupunki, Punalinna ja Rautavaltaistuin.', en: 'Capital of the Seven Kingdoms, home to the Red Keep and Iron Throne.' } },
+      'dragonstone': { id: 'dragonstone', x: 392, y: 358, region: 'Westeros', house: 'targaryen', name: { fi: 'Lohikäärmekivi', en: 'Dragonstone' }, desc: { fi: 'Targaryen-suvun tuliperäinen saarilinnoitus ja lohikäärmeiden pesäpaikka.', en: 'Volcanic island citadel of House Targaryen and ancestral dragon roost.' } },
+      'storms-end': { id: 'storms-end', x: 348, y: 445, region: 'Westeros', house: 'baratheon', name: { fi: 'Myrskynpää & Kesäsali', en: "Storm's End & Summerhall" }, desc: { fi: 'Baratheonien linnoitus ja Kesäsalin rauniot, joissa Aegon V kuoli.', en: 'Seat of House Baratheon and Summerhall, where Aegon V perished.' } },
+      'highgarden': { id: 'highgarden', x: 220, y: 455, region: 'Westeros', house: 'tyrell', name: { fi: 'Korkea-aho & Ashford', en: 'Highgarden & Ashford' }, desc: { fi: 'Tyrell-suvun vauras linnoitus ja Ashfordin turnajaiskenttä.', en: 'Prosperous seat of House Tyrell and Ashford Meadow.' } },
+      'oldtown': { id: 'oldtown', x: 178, y: 515, region: 'Westeros', house: 'hightower', name: { fi: 'Vanhakaupunki', en: 'Oldtown' }, desc: { fi: 'Linnoituksen (Citadel) ja Hightower-suvun ikivanha kotikaupunki.', en: 'Oldest city in Westeros, seat of the Citadel and House Hightower.' } },
+      'sunspear': { id: 'sunspear', x: 328, y: 548, region: 'Westeros', house: 'martell', name: { fi: 'Aurinkokeihäs & Ilon torni', en: 'Sunspear & Tower of Joy' }, desc: { fi: 'Martellien Dorne ja Punavuorten Ilon torni.', en: 'Desert realm of House Martell and the Tower of Joy.' } },
+      'braavos': { id: 'braavos', x: 472, y: 198, region: 'Essos', house: 'stark', name: { fi: 'Braavos', en: 'Braavos' }, desc: { fi: 'Rautapankin ja Kasvottomien miesten vapaakaupunki.', en: 'Free City of the Iron Bank and the Faceless Men.' } },
+      'pentos': { id: 'pentos', x: 548, y: 292, region: 'Essos', house: 'targaryen', name: { fi: 'Pentos', en: 'Pentos' }, desc: { fi: 'Kapean meren kauppakaupunki, jossa Daenerys eli maanpaossa.', en: 'Free City across the Narrow Sea where Daenerys lived in exile.' } },
+      'valyria': { id: 'valyria', x: 690, y: 478, region: 'Essos', house: 'targaryen', name: { fi: 'Valyrian rauniot', en: 'Ruins of Valyria' }, desc: { fi: 'Muinaisen lohikäärmevaltakunnan savuavat rauniot (114 BC).', en: 'Smoking ruins of the ancient Valyrian Freehold (114 BC).' } },
+      'meereen': { id: 'meereen', x: 845, y: 400, region: 'Essos', house: 'targaryen', name: { fi: 'Meereen (Orjalahti)', en: "Meereen (Slaver's Bay)" }, desc: { fi: 'Suuri pyramidikaupunki, jonka Daenerys vapautti.', en: 'Great pyramid city liberated and ruled by Daenerys.' } }
     };
 
     // =========================================================================
@@ -852,7 +881,7 @@
     // =========================================================================
     const ERAS = [
       { id: 'era1', num: 'I', years: '~12,000–8,000 BC', jumpYear: -126, color: 'stark', name: { fi: 'Aamunkoiton aika & Sankarien aika', en: 'Dawn Age & Age of Heroes' }, desc: { fi: 'Valkeat kulkijat, ensimmäinen Pitkä yö ja Muurin rakentaminen.', en: 'Creation of the White Walkers, the First Long Night, and building of the Wall.' } },
-      { id: 'era2', num: 'II', years: '126–114 BC', jumpYear: -114, color: 'valyrian', name: { fi: 'Valyrian nousu & tuho', en: 'Rise & Doom of Valyria' }, desc: { fi: 'Daenys Uneksijan profetia, pako Lohikäärmekivelle ja Valyrian tuho.', en: "Daenys the Dreamer's prophecy, exile to Dragonstone, and the Doom." } },
+      { id: 'era2', num: 'II', years: '126–114 BC', jumpYear: -114, color: 'valyrian', name: { fi: 'Targaryenien pako ja Valyrian tuho', en: 'Targaryen flight and the Doom' }, desc: { fi: 'Daenys Uneksijan profetia, pako Lohikäärmekivelle 126 eaa. ja tuho 114 eaa. Vapaavaltio oli noussut vuosituhansia aiemmin.', en: "Daenys the Dreamer's prophecy, the flight to Dragonstone in 126 BC and the Doom in 114 BC. The Freehold had risen millennia earlier." } },
       { id: 'era3', num: 'III', years: '2 BC–101 AC', jumpYear: 1, color: 'crimson', name: { fi: 'Aegonin valloitus & Targaryen-dynastia', en: "Aegon's Conquest & Targaryen Dynasty" }, desc: { fi: 'Aegonin uni, Westerosin valloitus ja Suuri neuvosto 101 AC.', en: "Aegon's Dream, Conquest of Westeros, and Great Council of 101 AC." } },
       { id: 'era4', num: 'IV', years: '101–131 AC', jumpYear: 129, color: 'crimson', name: { fi: 'Lohikäärmeiden tanssi', en: 'The Dance of the Dragons' }, desc: { fi: 'Mustien ja Vihreiden sisällissota, joka tuhosi lohikäärmeet.', en: 'The Targaryen civil war between Blacks and Greens.' } },
       { id: 'era5', num: 'V', years: '196–259 AC', jumpYear: 209, color: 'valyrian', name: { fi: 'Blackfyre-kapinat & Dunk ja Egg', en: 'Blackfyre Rebellions & Dunk and Egg' }, desc: { fi: 'Blackfyre-kapinat, Ser Duncan Pitkä & Egg sekä Kesäsalin tragedia.', en: 'Blackfyre Rebellions, Dunk & Egg, and Tragedy at Summerhall.' } },
@@ -863,12 +892,12 @@
     ];
 
     const CAMPAIGNS = [
-      { id: 'c-valyria', start: -126, end: -100, color: '#f3d078', name: { fi: 'Targaryenien pako Valyriasta Lohikäärmekivelle', en: 'Targaryen Flight from Valyria to Dragonstone' }, path: 'M 678 468 Q 530 420 386 368' },
-      { id: 'c-conquest', start: -2, end: 15, color: '#e11d48', name: { fi: 'Aegonin valloitus (Balerion, Vhagar & Meraxes)', en: "Aegon's Conquest (Balerion, Vhagar & Meraxes)" }, path: 'M 386 368 L 326 392 L 278 342 L 222 458 L 184 528' },
-      { id: 'c-dance', start: 129, end: 132, color: '#e11d48', name: { fi: 'Lohikäärmeiden tanssi (Lohikäärmekivi ↔ Harrenhal ↔ Kuninkaansatama)', en: 'Dance of the Dragons (Dragonstone ↔ Harrenhal ↔ King\'s Landing)' }, path: 'M 386 368 L 278 342 L 326 392 L 342 452' },
-      { id: 'c-rebellion', start: 282, end: 284, color: '#f59e0b', name: { fi: 'Robertin kapina (Talvivaara → Kolmikärki → Kuninkaansatama → Ilon torni)', en: "Robert's Rebellion (Winterfell → Trident → King's Landing → Tower of Joy)" }, path: 'M 252 158 L 235 318 L 326 392 L 332 545' },
-      { id: 'c-wot5k', start: 298, end: 300, color: '#d4af37', name: { fi: 'Viiden kuninkaan sota & Daenerys Essoksessa', en: 'War of the Five Kings & Daenerys in Essos' }, path: 'M 252 158 L 235 318 L 326 392 M 534 316 Q 670 370 805 418' },
-      { id: 'c-greatwar', start: 303, end: 305, color: '#7eb8da', name: { fi: 'Kuolleiden armeijan marssi & Daeneryksen paluu Westerosiin', en: 'March of the Dead & Daenerys Sails West' }, path: 'M 255 86 L 252 158 M 805 418 Q 580 420 386 368 L 252 158 L 326 392' }
+      { id: 'c-valyria', start: -126, end: -100, color: '#f3d078', name: { fi: 'Targaryenien pako Valyriasta Lohikäärmekivelle', en: 'Targaryen Flight from Valyria to Dragonstone' }, path: 'M 690 478 Q 540 380 392 358' },
+      { id: 'c-conquest', start: -2, end: 15, color: '#e11d48', name: { fi: 'Aegonin valloitus (Balerion, Vhagar ja Meraxes)', en: "Aegon's Conquest (Balerion, Vhagar and Meraxes)" }, path: 'M 392 358 L 312 378 L 268 332 L 220 455 L 178 515' },
+      { id: 'c-dance', start: 129, end: 132, color: '#e11d48', name: { fi: 'Lohikäärmeiden tanssi (Lohikäärmekivi, Harrenhal, Kuninkaansatama)', en: 'Dance of the Dragons (Dragonstone, Harrenhal, King\'s Landing)' }, path: 'M 392 358 L 268 332 L 312 378 L 348 445' },
+      { id: 'c-rebellion', start: 282, end: 284, color: '#f59e0b', name: { fi: 'Robertin kapina (Talvivaara, Kolmikärki, Kuninkaansatama, Ilon torni)', en: "Robert's Rebellion (Winterfell, the Trident, King's Landing, Tower of Joy)" }, path: 'M 246 155 L 228 305 L 312 378 L 328 548' },
+      { id: 'c-wot5k', start: 298, end: 300, color: '#d4af37', name: { fi: 'Viiden kuninkaan sota ja Daenerys Essoksessa', en: 'War of the Five Kings and Daenerys in Essos' }, path: 'M 246 155 L 228 305 L 312 378 M 548 292 Q 700 360 845 400' },
+      { id: 'c-greatwar', start: 303, end: 305, color: '#7eb8da', name: { fi: 'Kuolleiden armeijan marssi ja Daeneryksen paluu Westerosiin', en: 'March of the Dead and Daenerys sails west' }, path: 'M 248 90 L 246 155 M 845 400 Q 620 390 392 358 L 246 155 L 312 378' }
     ];
 
     // =========================================================================
@@ -932,7 +961,7 @@
         factions: ['targaryen'], mediaTypes: ['tv', 'book'], works: ['w-hotd-tv', 'w-book-fb'], characters: ['viserys-i', 'rhaenyra', 'alicent', 'daemon-t', 'aegon-ii', 'aemond'],
         causes: [{ id: 'ev-great-council', note: { fi: 'Viserys I nimesi Rhaenyran perilliseksi, mutta Vihreät kruunasivat Aegon II:n.', en: 'Viserys I named Rhaenyra heir, but the Greens crowned Aegon II.' } }],
         effects: [{ id: 'ev-blackfyre', type: 'causal' }],
-        summary: { fi: 'Targaryenien verinen sisällissota, jossa lohikäärmeet taistelivat toisiaan vastaan ja kuolivat lopulta sukupuuttoon.', en: 'The devastating Targaryen civil war where dragons fought dragons, leading to their extinction.' },
+        summary: { fi: 'Targaryenien verinen sisällissota, jossa lohikäärmeet taistelivat toisiaan vastaan. Useimmat kuolivat sodassa; viimeinen kitukasvuinen lohikäärme kuoli 153 AC.', en: 'The Targaryen civil war in which dragons fought dragons. Most died in the war; the last stunted dragon died in 153 AC.' },
         canon: {
           tv: { fi: 'HotD kuvaa Alicentin ja Rhaenyran lapsuudenystävinä ja esittää Viseryksen viimeisten sanojen väärinkäsityksen sodan kipinänä.', en: 'HotD portrays Alicent and Rhaenyra as childhood friends and uses Alicent misinterpreting Viserys\'s dying words as a catalyst.' },
           book: { fi: 'Fire & Blood perustuu epäluotettaviin kertojiin (Sieni, septoni Eustace, mestari Orwyle). Alicent on 9 vuotta Rhaenyraa vanhempi ja selkeästi poliittinen vastustaja.', en: 'Fire & Blood relies on contradictory chroniclers (Mushroom, Septon Eustace, Grand Maester Orwyle). Alicent is 9 years older and an overt political rival.' },
@@ -947,7 +976,7 @@
         effects: [{ id: 'ev-rebellion', type: 'prophecy' }],
         summary: { fi: 'Daemon Blackfyren kapinan jälkeen Ser Duncan Pitkä ja prinssi Egg seikkailivat Westerosissa. Aegon V kuoli Kesäsalin tulipalossa Rhaegarin syntyessä.', en: 'After Daemon Blackfyre\'s rebellion, Ser Duncan and Prince Egg traveled Westeros. King Aegon V died in the fire at Summerhall as Rhaegar was born.' },
         canon: {
-          tv: { fi: 'A Knight of the Seven Kingdoms (2026) tuo Dunkin ja Eggin tarinat ruutuun uskollisena pienoisromaaneille.', en: 'A Knight of the Seven Kingdoms (2026) adapts Dunk & Egg\'s adventures faithfully from the novellas.' },
+          tv: { fi: 'Ensimmäinen tuotantokausi (2026) sovitti The Hedge Knight -pienoisromaanin.', en: 'Season 1 (2026) adapted the novella The Hedge Knight.' },
           book: { fi: 'Dunk & Egg -pienoisromaanit tarjoavat maanläheisimmän kuvan Westerosin rahvaasta ja ritarikulttuurista.', en: 'The Dunk & Egg novellas offer the most grounded, smallfolk-level perspective of Westeros.' },
           diff: { fi: 'Kesäsalin tarkat tapahtumat ovat edelleen salaisuus molemmissa kaanoneissa, odottaen Blood & Fire -kirjaa.', en: 'The exact events of Summerhall remain a mystery in both canons pending Blood & Fire.' }
         }
@@ -958,7 +987,7 @@
         factions: ['baratheon', 'stark', 'lannister', 'targaryen'], mediaTypes: ['stage', 'tv', 'book'], works: ['w-madking-stage', 'w-got-tv', 'w-book-agot'], characters: ['robert-b', 'ned-stark', 'rhaegar', 'aerys-ii', 'jaime-l', 'tywin-l', 'daenerys'],
         causes: [{ id: 'ev-blackfyre', note: { fi: 'Rhaegarin ennustusinnostus ja Aerys II:n hulluus sytyttivät sodan.', en: 'Rhaegar\'s prophecy obsession and Aerys II\'s madness ignited the war.' } }],
         effects: [{ id: 'ev-tower-joy', type: 'causal' }, { id: 'ev-ned-execution', type: 'causal' }],
-        summary: { fi: 'Robert Baratheon surmasi Rhaegarin Kolmikärjessä, Jaime Lannister tappoi Hullun kuninkaan ja Daenerys pakeni Essokseen.', en: 'Robert Baratheon slew Rhaegar at the Trident, Jaime Lannister killed the Mad King, and Daenerys fled to Essos.' },
+        summary: { fi: 'Robert Baratheon surmasi Rhaegarin Kolmikärjessä ja Jaime Lannister tappoi Hullun kuninkaan. Elossa olevat Targaryenit pakenivat Lohikäärmekivelle; Daenerys syntyi siellä seuraavana vuonna.', en: 'Robert Baratheon slew Rhaegar at the Trident and Jaime Lannister killed the Mad King. The surviving Targaryens fled to Dragonstone, where Daenerys was born the following year.' },
         canon: {
           tv: { fi: 'TV-sarja esittää kapinan pääosin takaumissa ja dialogissa; näytelmä The Mad King (2026) dramatisoi Harrenhalin turnajaiset.', en: 'GoT presents the rebellion via flashbacks and dialogue; the 2026 RSC play The Mad King dramatizes Harrenhal.' },
           book: { fi: 'Kirjat antavat huomattavasti enemmän yksityiskohtia esimerkiksi Harrenhalin Nauravan puun ritarista ja Ashara Daynesta.', en: 'The books provide rich mysteries surrounding the Knight of the Laughing Tree and Ashara Dayne.' },
@@ -1036,67 +1065,116 @@
     // 5. CHARACTERS, FAMILY TREE & FORCE-DIRECTED RELATIONSHIP GRAPH
     // =========================================================================
     const CHARACTERS = {
-      'aegon-i': { id: 'aegon-i', name: 'Aegon I Targaryen', house: 'targaryen', lifespan: '27 BC – 37 AC', spoilerLevel: 0 },
-      'visenya': { id: 'visenya', name: 'Visenya Targaryen', house: 'targaryen', lifespan: '29 BC – 44 AC', spoilerLevel: 0 },
-      'rhaenys-i': { id: 'rhaenys-i', name: 'Rhaenys Targaryen', house: 'targaryen', lifespan: '25 BC – 10 AC', spoilerLevel: 0 },
-      'orys-baratheon': { id: 'orys-baratheon', name: 'Orys Baratheon', house: 'baratheon', lifespan: '? – 37 AC', spoilerLevel: 0 },
-      'jaehaerys-i': { id: 'jaehaerys-i', name: 'Jaehaerys I', house: 'targaryen', lifespan: '34 – 103 AC', spoilerLevel: 0 },
-      'viserys-i': { id: 'viserys-i', name: 'Viserys I', house: 'targaryen', lifespan: '77 – 129 AC', spoilerLevel: 0 },
-      'alicent': { id: 'alicent', name: 'Alicent Hightower', house: 'hightower', lifespan: '88 – 133 AC', spoilerLevel: 0 },
-      'corlys': { id: 'corlys', name: 'Corlys Velaryon', house: 'velaryon', lifespan: '53 – 132 AC', spoilerLevel: 0 },
-      'rhaenyra': { id: 'rhaenyra', name: 'Rhaenyra Targaryen', house: 'targaryen', lifespan: '97 – 130 AC', spoilerLevel: 1 },
-      'daemon-t': { id: 'daemon-t', name: 'Daemon Targaryen', house: 'targaryen', lifespan: '81 – 130 AC', spoilerLevel: 1 },
-      'aegon-ii': { id: 'aegon-ii', name: 'Aegon II', house: 'targaryen', lifespan: '107 – 131 AC', spoilerLevel: 1 },
-      'aemond': { id: 'aemond', name: 'Aemond Targaryen', house: 'targaryen', lifespan: '110 – 130 AC', spoilerLevel: 1 },
-      'aegon-iii': { id: 'aegon-iii', name: 'Aegon III', house: 'targaryen', lifespan: '120 – 157 AC', spoilerLevel: 1 },
-      'aegon-v': { id: 'aegon-v', name: 'Aegon V ("Egg")', house: 'targaryen', lifespan: '200 – 259 AC', spoilerLevel: 0 },
-      'aerys-ii': { id: 'aerys-ii', name: 'Aerys II (Mad King)', house: 'targaryen', lifespan: '244 – 283 AC', spoilerLevel: 0 },
-      'rickard-stark': { id: 'rickard-stark', name: 'Rickard Stark', house: 'stark', lifespan: '240 – 282 AC', spoilerLevel: 0 },
-      'tywin-l': { id: 'tywin-l', name: 'Tywin Lannister', house: 'lannister', lifespan: '242 – 300 AC', spoilerLevel: 2 },
-      'rhaegar': { id: 'rhaegar', name: 'Rhaegar Targaryen', house: 'targaryen', lifespan: '259 – 283 AC', spoilerLevel: 0 },
-      'daenerys': { id: 'daenerys', name: 'Daenerys Targaryen', house: 'targaryen', lifespan: '284 – 305 AC', spoilerLevel: 4 },
-      'lyanna': { id: 'lyanna', name: 'Lyanna Stark', house: 'stark', lifespan: '266 – 283 AC', spoilerLevel: 0 },
-      'ned-stark': { id: 'ned-stark', name: 'Ned Stark', house: 'stark', lifespan: '263 – 298 AC', spoilerLevel: 2 },
-      'catelyn': { id: 'catelyn', name: 'Catelyn Tully', house: 'stark', lifespan: '264 – 299 AC', spoilerLevel: 2 },
-      'robert-b': { id: 'robert-b', name: 'Robert Baratheon', house: 'baratheon', lifespan: '262 – 298 AC', spoilerLevel: 2 },
-      'cersei': { id: 'cersei', name: 'Cersei Lannister', house: 'lannister', lifespan: '266 – 305 AC', spoilerLevel: 4 },
-      'jaime-l': { id: 'jaime-l', name: 'Jaime Lannister', house: 'lannister', lifespan: '266 – 305 AC', spoilerLevel: 4 },
-      'tyrion-l': { id: 'tyrion-l', name: 'Tyrion Lannister', house: 'lannister', lifespan: '273 AC –', spoilerLevel: 0 },
-      'jon-snow': { id: 'jon-snow', name: 'Jon Snow (Aegon)', house: 'convergence', lifespan: '283 AC –', spoilerLevel: 3 },
-      'robb-stark': { id: 'robb-stark', name: 'Robb Stark', house: 'stark', lifespan: '283 – 299 AC', spoilerLevel: 2 },
-      'sansa': { id: 'sansa', name: 'Sansa Stark', house: 'stark', lifespan: '286 AC –', spoilerLevel: 0 },
-      'arya': { id: 'arya', name: 'Arya Stark', house: 'stark', lifespan: '289 AC –', spoilerLevel: 0 },
-      'bran-stark': { id: 'bran-stark', name: 'Bran Stark', house: 'stark', lifespan: '290 AC –', spoilerLevel: 0 },
-      'night-king': { id: 'night-king', name: 'Night King', house: 'others', lifespan: '~10,000 BC – 305 AC', spoilerLevel: 4 }
+      'aegon-i': { id: 'aegon-i', name: 'Aegon I Targaryen', house: 'targaryen', lifespan: '27 BC – 37 AC', spoilerLevel: 0, role: { fi: 'Valloittaja', en: 'The Conqueror' }, note: { fi: 'Yhdisti kuusi kuningaskuntaa Balerionin avulla ja takoi Rautavaltaistuimen. Dorne jäi valloittamatta. Hallitsi 1–37 AC.', en: 'United six kingdoms with Balerion and forged the Iron Throne. Dorne was not conquered. Reigned 1–37 AC.' } },
+      'visenya': { id: 'visenya', name: 'Visenya Targaryen', house: 'targaryen', lifespan: '29 BC – 44 AC', spoilerLevel: 0, role: { fi: 'Sisar-vaimo, Vhagar', en: 'Sister-wife, Vhagar' }, note: { fi: 'Aegonin vanhempi sisar ja vaimo. Ratsasti Vhagarilla ja oli Maegor I:n äiti.', en: 'Aegon’s elder sister and wife. She rode Vhagar and was the mother of Maegor I.' } },
+      'rhaenys-i': { id: 'rhaenys-i', name: 'Rhaenys Targaryen', house: 'targaryen', lifespan: '25 BC – 10 AC', spoilerLevel: 0, role: { fi: 'Sisar-vaimo, Meraxes', en: 'Sister-wife, Meraxes' }, note: { fi: 'Aegonin nuorempi sisar ja vaimo, Aenys I:n äiti. Kuoli Dornen Helvetinlinnassa 10 AC, kun Meraxes ammuttiin alas. Ei ole Jaehaerys I:n äiti.', en: 'Aegon’s younger sister and wife, mother of Aenys I. Died at Hellholt in 10 AC when Meraxes was shot down. She was not the mother of Jaehaerys I.' } },
+      'orys-baratheon': { id: 'orys-baratheon', name: 'Orys Baratheon', house: 'baratheon', lifespan: '? – n. 37 AC', spoilerLevel: 0, role: { fi: 'Suvun perustaja', en: 'Founder of the house' }, note: { fi: 'Aegonin väitetty velipuoli, ensimmäinen Kuninkaan Koura ja Baratheon-suvun perustaja.', en: 'Aegon’s rumored half-brother, the first Hand of the King, and founder of House Baratheon.' } },
+      'maegor': { id: 'maegor', name: 'Maegor I', house: 'targaryen', lifespan: '12–48 AC', spoilerLevel: 0, role: { fi: 'Julma', en: 'The Cruel' }, note: { fi: 'Aegon I:n ja Visenyan poika. Anasti kruunun Aenysin pojalta ja hallitsi 42–48 AC.', en: 'Son of Aegon I and Visenya. Usurped the crown from Aenys’s son and reigned 42–48 AC.' } },
+      'aenys': { id: 'aenys', name: 'Aenys I', house: 'targaryen', lifespan: '7–42 AC', spoilerLevel: 0, role: { fi: 'Valloittajan poika', en: 'Son of the Conqueror' }, note: { fi: 'Aegon I:n ja Rhaenysin poika, Jaehaerys I:n isä. Hallitsi 37–42 AC.', en: 'Son of Aegon I and Rhaenys, and father of Jaehaerys I. Reigned 37–42 AC.' } },
+      'jaehaerys-i': { id: 'jaehaerys-i', name: 'Jaehaerys I', house: 'targaryen', lifespan: '34–103 AC', spoilerLevel: 0, role: { fi: 'Sovittelija', en: 'The Conciliator' }, note: { fi: 'Aenys I:n ja Alyssa Velaryonin poika, ei Rhaenysin. Hallitsi 48–103 AC. Viserys I ja Daemon ovat hänen pojanpoikiaan Baelonin kautta.', en: 'Son of Aenys I and Alyssa Velaryon, not of Rhaenys. Reigned 48–103 AC. Viserys I and Daemon are his grandsons through Baelon.' } },
+      'alysanne': { id: 'alysanne', name: 'Alysanne Targaryen', house: 'targaryen', lifespan: '36–100 AC', spoilerLevel: 0, role: { fi: 'Hyvä kuningatar', en: 'The Good Queen' }, note: { fi: 'Jaehaerysin sisar ja puoliso. Baelon Urhean äiti.', en: 'Sister and wife of Jaehaerys, and mother of Baelon the Brave.' } },
+      'baelon': { id: 'baelon', name: 'Baelon Targaryen', house: 'targaryen', lifespan: '57–101 AC', spoilerLevel: 0, role: { fi: 'Urhea', en: 'The Brave' }, note: { fi: 'Jaehaerysin ja Alysannen poika. Viserys I:n ja Daemonin isä. Kuoli 101 AC, minkä jälkeen pidettiin Harrenhalin suuri neuvosto.', en: 'Son of Jaehaerys and Alysanne. Father of Viserys I and Daemon. Died in 101 AC, after which the Great Council met at Harrenhal.' } },
+      'viserys-i': { id: 'viserys-i', name: 'Viserys I', house: 'targaryen', lifespan: '77–129 AC', spoilerLevel: 0, role: { fi: 'Baelonin poika', en: 'Son of Baelon' }, note: { fi: 'Jaehaerysin pojanpoika, ei hänen poikansa. Nimesi tyttärensä Rhaenyran perilliseksi. Alicent Hightower oli hänen toinen vaimonsa.', en: 'Grandson of Jaehaerys, not his son. Named his daughter Rhaenyra heir. Alicent Hightower was his second wife.' } },
+      'alicent': { id: 'alicent', name: 'Alicent Hightower', house: 'hightower', lifespan: '88–133 AC', spoilerLevel: 0, role: { fi: 'Vihreiden kuningatar', en: 'Queen of the Greens' }, note: { fi: 'Otto Hightowerin tytär ja Viserys I:n toinen vaimo. Aegon II:n, Helaenan, Aemondin ja Daeronin äiti. Kirjoissa hän on noin yhdeksän vuotta Rhaenyraa vanhempi.', en: 'Daughter of Otto Hightower and second wife of Viserys I. Mother of Aegon II, Helaena, Aemond and Daeron. In the book she is about nine years older than Rhaenyra.' } },
+      'corlys': { id: 'corlys', name: 'Corlys Velaryon', house: 'velaryon', lifespan: '53–132 AC', spoilerLevel: 0, role: { fi: 'Merikäärme', en: 'The Sea Snake' }, note: { fi: 'Driftmarkin lordi. Puoliso oli prinsessa Rhaenys, ”kuningatar jota ei tullut” — Jaehaerysin pojantytär, ei valloittajan sisar.', en: 'Lord of Driftmark. His wife was Princess Rhaenys, the Queen Who Never Was — a granddaughter of Jaehaerys, not the Conqueror’s sister.' } },
+      'rhaenyra': { id: 'rhaenyra', name: 'Rhaenyra Targaryen', house: 'targaryen', lifespan: '97–130 AC', spoilerLevel: 1, role: { fi: 'Mustien kuningatar', en: 'Queen of the Blacks' }, note: { fi: 'Viserys I:n ja Aemma Arrynin tytär. Ratsasti Syraxilla. Aegon III:n ja Viserys II:n äiti Daemonin kanssa.', en: 'Daughter of Viserys I and Aemma Arryn. Rode Syrax. Mother of Aegon III and Viserys II with Daemon.' } },
+      'daemon-t': { id: 'daemon-t', name: 'Daemon Targaryen', house: 'targaryen', lifespan: '81–130 AC', spoilerLevel: 1, role: { fi: 'Kultakaupungin prinssi', en: 'The Rogue Prince' }, note: { fi: 'Viserys I:n veli ja Baelonin poika, Rhaenyran setä ja puoliso. Ratsasti Caraxesilla. Kuoli Jumalten silmän yllä 130 AC.', en: 'Brother of Viserys I and son of Baelon; Rhaenyra’s uncle and husband. Rode Caraxes. Died above the Gods Eye in 130 AC.' } },
+      'aegon-ii': { id: 'aegon-ii', name: 'Aegon II', house: 'targaryen', lifespan: '107–131 AC', spoilerLevel: 1, role: { fi: 'Vihreiden kuningas', en: 'King of the Greens' }, note: { fi: 'Viserys I:n ja Alicentin vanhin poika. Ratsasti Sunfyrella. Kruunattiin Rhaenyraa vastaan; hallitsi sisällissodan vuosina.', en: 'Eldest son of Viserys I and Alicent. Rode Sunfyre. Crowned against Rhaenyra and reigned through the civil war.' } },
+      'aemond': { id: 'aemond', name: 'Aemond Targaryen', house: 'targaryen', lifespan: '110–130 AC', spoilerLevel: 1, role: { fi: 'Yksisilmäinen', en: 'One-Eye' }, note: { fi: 'Alicentin poika, joka kesytti Vhagarin. Kuoli Caraxesin ja Daemonin kanssa Jumalten silmän yllä.', en: 'Son of Alicent who claimed Vhagar. Died with Caraxes and Daemon above the Gods Eye.' } },
+      'aegon-iii': { id: 'aegon-iii', name: 'Aegon III', house: 'targaryen', lifespan: '120–157 AC', spoilerLevel: 1, role: { fi: 'Lohikäärmerutto', en: 'The Dragonbane' }, note: { fi: 'Rhaenyran ja Daemonin poika, ei Aegon II:n. Hallitsi 131–157 AC. Viimeinen lohikäärme kuoli hänen aikanaan 153 AC.', en: 'Son of Rhaenyra and Daemon, not of Aegon II. Reigned 131–157 AC. The last dragon died during his reign, in 153 AC.' } },
+      'aegon-v': { id: 'aegon-v', name: 'Aegon V (Egg)', house: 'targaryen', lifespan: '200–259 AC', spoilerLevel: 0, role: { fi: 'Epätodennäköinen', en: 'The Unlikely' }, note: { fi: 'Maekar I:n poika, ei Aegon III:n. Välissä ovat Viserys II, Aegon IV ja Daeron II. Hallitsi 233–259 AC ja kuoli Kesäsalissa Rhaegarin syntymäyönä.', en: 'Son of Maekar I, not of Aegon III. Viserys II, Aegon IV and Daeron II stand between them. Reigned 233–259 AC and died at Summerhall on the night Rhaegar was born.' } },
+      'rhaella': { id: 'rhaella', name: 'Rhaella Targaryen', house: 'targaryen', lifespan: 'n. 246–284 AC', spoilerLevel: 0, role: { fi: 'Aerysin sisar-vaimo', en: 'Sister-wife of Aerys' }, note: { fi: 'Jaehaerys II:n ja Shaera Targaryenin tytär, Aegon V:n pojantytär. Rhaegarin, Viserysin ja Daeneryksen äiti. Kuoli synnyttäessään Daenerysta Lohikäärmekivellä.', en: 'Daughter of Jaehaerys II and Shaera, granddaughter of Aegon V. Mother of Rhaegar, Viserys and Daenerys. Died giving birth to Daenerys on Dragonstone.' } },
+      'aerys-ii': { id: 'aerys-ii', name: 'Aerys II', house: 'targaryen', lifespan: '244–283 AC', spoilerLevel: 0, role: { fi: 'Hullu kuningas', en: 'The Mad King' }, note: { fi: 'Jaehaerys II:n poika ja Aegon V:n pojanpoika, ei Aegon V:n poika. Hallitsi 262–283 AC. Jaime Lannister surmasi hänet Kuninkaansataman ryöstössä.', en: 'Son of Jaehaerys II and grandson of Aegon V, not Aegon V’s son. Reigned 262–283 AC. Jaime Lannister killed him during the Sack of King’s Landing.' } },
+      'rickard-stark': { id: 'rickard-stark', name: 'Rickard Stark', house: 'stark', lifespan: '?–282 AC', spoilerLevel: 0, role: { fi: 'Talvivaaran lordi', en: 'Lord of Winterfell' }, note: { fi: 'Brandonin, Eddardin, Lyannan ja Benjenin isä. Aerys poltatti hänet valtaistuinsalissa 282 AC.', en: 'Father of Brandon, Eddard, Lyanna and Benjen. Aerys had him burned in the throne room in 282 AC.' } },
+      'tywin-l': { id: 'tywin-l', name: 'Tywin Lannister', house: 'lannister', lifespan: '242–300 AC', spoilerLevel: 2, role: { fi: 'Casterlynkallion lordi', en: 'Lord of Casterly Rock' }, note: { fi: 'Joannan puoliso sekä Cersein, Jaimen ja Tyrionin isä. Sulatti Jään Nedin teloituksen jälkeen, ennen Joffreyn häitä.', en: 'Husband of Joanna and father of Cersei, Jaime and Tyrion. Had Ice melted after Ned’s execution, before Joffrey’s wedding.' } },
+      'rhaegar': { id: 'rhaegar', name: 'Rhaegar Targaryen', house: 'targaryen', lifespan: '259–283 AC', spoilerLevel: 0, role: { fi: 'Lohikäärmeprinssi', en: 'The Dragon Prince' }, note: { fi: 'Aerysin ja Rhaellan vanhin poika, syntyi Kesäsalissa. Robert surmasi hänet Kolmikärjessä. Elia Martellin kanssa hänellä oli jo lapset Rhaenys ja Aegon.', en: 'Eldest son of Aerys and Rhaella, born at Summerhall. Robert killed him at the Trident. With Elia Martell he already had Rhaenys and Aegon.' } },
+      'daenerys': { id: 'daenerys', name: 'Daenerys Targaryen', house: 'targaryen', lifespan: '284–305 AC', spoilerLevel: 4, role: { fi: 'Lohikäärmeiden äiti', en: 'Mother of Dragons' }, note: { fi: 'Syntyi 284 AC Lohikäärmekivellä myrskyn aikana, ryöstön jälkeen, ei sen keskellä. TV-sarjassa hänen tarinansa päättyy 305 AC.', en: 'Born in 284 AC on Dragonstone during a storm, after the Sack, not during it. In the TV series her story ends in 305 AC.' } },
+      'lyanna': { id: 'lyanna', name: 'Lyanna Stark', house: 'stark', lifespan: '266–283 AC', spoilerLevel: 0, role: { fi: 'Talvivaaran susitytär', en: 'The she-wolf' }, note: { fi: 'Rickard Starkin tytär. TV-sarja ja kirjavihjeet asettavat hänet Jonin äidiksi. Kuoli Ilon tornissa.', en: 'Daughter of Rickard Stark. The show, and the books’ clues, make her Jon’s mother. She died at the Tower of Joy.' } },
+      'ned-stark': { id: 'ned-stark', name: 'Ned Stark', house: 'stark', lifespan: '263–298 AC', spoilerLevel: 2, role: { fi: 'Talvivaaran lordi', en: 'Lord of Winterfell' }, note: { fi: 'Rickardin toinen poika ja Catelyn Tullyn puoliso. Kasvatti sisarensa pojan Jonin omana äpäränään. Teloitettiin 298 AC.', en: 'Rickard’s second son and husband of Catelyn Tully. Raised his sister’s son Jon as his own bastard. Executed in 298 AC.' } },
+      'catelyn': { id: 'catelyn', name: 'Catelyn Tully', house: 'tully', lifespan: '264–299 AC', spoilerLevel: 2, role: { fi: 'Tully, sitten Stark', en: 'Tully, then Stark' }, note: { fi: 'Hoster Tullyn tytär ja Nedin puoliso. Robbin, Sansan, Aryan, Brandonin ja Rickonin äiti. Kirjoissa hänet herätetään myöhemmin Lady Stoneheartina.', en: 'Daughter of Hoster Tully and wife of Ned. Mother of Robb, Sansa, Arya, Brandon and Rickon. In the books she is later raised as Lady Stoneheart.' } },
+      'robert-b': { id: 'robert-b', name: 'Robert Baratheon', house: 'baratheon', lifespan: '262–298 AC', spoilerLevel: 2, role: { fi: 'Kuningas 283–298', en: 'King 283–298' }, note: { fi: 'Steffon Baratheonin vanhin poika, Stannisin ja Renlyn veli. Surmasi Rhaegarin Kolmikärjessä ja hallitsi Jaimen ja Cersein lasten nimissä.', en: 'Eldest son of Steffon Baratheon, brother of Stannis and Renly. Killed Rhaegar at the Trident. The children raised as his were Jaime and Cersei’s.' } },
+      'cersei': { id: 'cersei', name: 'Cersei Lannister', house: 'lannister', lifespan: '266–305 AC', spoilerLevel: 4, role: { fi: 'Kuningatar', en: 'Queen' }, note: { fi: 'Tywinin tytär ja Jaimen kaksoissisar. Joffrey, Myrcella ja Tommen ovat hänen ja Jaimen lapsia. TV-sarjassa kuolee 305 AC.', en: 'Daughter of Tywin and Jaime’s twin. Joffrey, Myrcella and Tommen are her children with Jaime. Dies in 305 AC in the TV series.' } },
+      'jaime-l': { id: 'jaime-l', name: 'Jaime Lannister', house: 'lannister', lifespan: '266–305 AC', spoilerLevel: 4, role: { fi: 'Kuninkaansurmaaja', en: 'Kingslayer' }, note: { fi: 'Cersein kaksoisveli. Surmasi Aerys II:n, jotta tämä ei polttaisi Kuninkaansatamaa villitulessa.', en: 'Cersei’s twin. Killed Aerys II to stop him burning King’s Landing with wildfire.' } },
+      'tyrion-l': { id: 'tyrion-l', name: 'Tyrion Lannister', house: 'lannister', lifespan: '273 AC –', spoilerLevel: 0, role: { fi: 'Tywinin nuorin', en: 'Youngest of Tywin' }, note: { fi: 'Tywinin ja Joannan nuorin lapsi. TV-sarjassa hänestä tulee Branin Kuninkaan Koura.', en: 'Youngest child of Tywin and Joanna. In the TV series he becomes Hand to King Bran.' } },
+      'jon-snow': { id: 'jon-snow', name: 'Jon Snow', house: 'convergence', lifespan: '283 AC –', spoilerLevel: 3, role: { fi: 'Jää ja tuli', en: 'Ice and fire' }, note: { fi: 'TV-sarjassa Rhaegarin ja Lyannan poika, jonka nimeksi vahvistetaan Aegon. Kirjoissa Rhaegarilla oli jo Aegon Elia Martellin kanssa, eikä nimeä ole vahvistettu. Ned kasvatti hänet.', en: 'In the show, son of Rhaegar and Lyanna, named Aegon. In the books Rhaegar already had a son Aegon with Elia, and Jon’s name is unconfirmed. Ned raised him.' } },
+      'robb-stark': { id: 'robb-stark', name: 'Robb Stark', house: 'stark', lifespan: '283–299 AC', spoilerLevel: 2, role: { fi: 'Pohjoisen kuningas', en: 'King in the North' }, note: { fi: 'Nedin ja Catelynin esikoinen. Murhattiin Punaisissa häissä Kaksosissa.', en: 'Firstborn of Ned and Catelyn. Murdered at the Red Wedding in the Twins.' } },
+      'sansa': { id: 'sansa', name: 'Sansa Stark', house: 'stark', lifespan: '286 AC –', spoilerLevel: 0, role: { fi: 'Talvivaaran tytär', en: 'Daughter of Winterfell' }, note: { fi: 'Nedin ja Catelynin vanhin tytär. TV-sarjan lopussa Pohjoisen kuningatar.', en: 'Eldest daughter of Ned and Catelyn. Queen in the North at the end of the TV series.' } },
+      'arya': { id: 'arya', name: 'Arya Stark', house: 'stark', lifespan: '289 AC –', spoilerLevel: 0, role: { fi: 'Neulalla', en: 'With Needle' }, note: { fi: 'Nedin ja Catelynin nuorempi tytär. TV-sarjassa surmaa Yön kuninkaan Talvivaarassa.', en: 'Younger daughter of Ned and Catelyn. In the TV series she kills the Night King at Winterfell.' } },
+      'bran-stark': { id: 'bran-stark', name: 'Bran Stark', house: 'stark', lifespan: '290 AC –', spoilerLevel: 0, role: { fi: 'Särkynyt', en: 'The Broken' }, note: { fi: 'Nedin ja Catelynin poika, Rickonia vanhempi. TV-sarjassa hänet valitaan kuuden kuningaskunnan kuninkaaksi. GRRM on vahvistanut Branin kuninkuuden myös kirjojen suunnaksi.', en: 'Son of Ned and Catelyn, older than Rickon. Elected king of six kingdoms in the show. GRRM has confirmed King Bran as the books’ destination as well.' } },
+      'rickon': { id: 'rickon', name: 'Rickon Stark', house: 'stark', lifespan: 'n. 295 AC –', spoilerLevel: 3, role: { fi: 'Nuorin veljeksistä', en: 'Youngest brother' }, note: { fi: 'Nedin ja Catelynin nuorin lapsi. TV-sarjassa kuolee Bastardien taistelussa. Julkaistuissa kirjoissa hän on yhä elossa.', en: 'Youngest child of Ned and Catelyn. Dies in the Battle of the Bastards on television. Still alive in the published books.' } },
+      'night-king': { id: 'night-king', name: 'Night King', house: 'others', lifespan: 'TV · ?–305 AC', spoilerLevel: 4, role: { fi: 'Vain TV-sarjassa', en: 'Show only' }, note: { fi: 'TV-sarjan Valkeiden kulkijoiden johtaja, jonka Metsän lapset loivat. Kirjoissa Toisilla ei ole tätä johtajaa. Kirjojen ”Yön kuningas” oli Yövartion 13. ylikomentaja.', en: 'Leader of the White Walkers in the show, created by the Children of the Forest. The books’ Others have no such leader. The books’ Night’s King was the 13th Lord Commander of the Night’s Watch.' } }
     };
 
     const FAMILY_GENERATIONS = [
-      { label: { fi: 'I · Valloitus (2 BC)', en: 'I · The Conquest (2 BC)' }, ids: ['visenya', 'aegon-i', 'rhaenys-i', 'orys-baratheon'] },
-      { label: { fi: 'II · Vanha kuningas & Viserys I', en: 'II · Old King & Viserys I' }, ids: ['jaehaerys-i', 'viserys-i', 'alicent', 'corlys'] },
-      { label: { fi: 'III · Lohikäärmeiden tanssi', en: 'III · Dance of the Dragons' }, ids: ['daemon-t', 'rhaenyra', 'aegon-ii', 'aemond'] },
-      { label: { fi: 'IV · Dynastian jatko & Egg', en: 'IV · Continuation & Egg' }, ids: ['aegon-iii', 'aegon-v'] },
-      { label: { fi: 'V · Hullu kuningas & Suursuvut', en: 'V · Mad King & Great Houses' }, ids: ['aerys-ii', 'rickard-stark', 'tywin-l'] },
-      { label: { fi: 'VI · Kapinan sukupolvi', en: 'VI · Rebellion Generation' }, ids: ['daenerys', 'rhaegar', 'lyanna', 'ned-stark', 'catelyn', 'robert-b', 'cersei', 'jaime-l', 'tyrion-l'] },
-      { label: { fi: 'VII · Jään ja tulen liitto', en: 'VII · Union of Ice & Fire' }, ids: ['jon-snow', 'robb-stark', 'sansa', 'arya', 'bran-stark'] }
+      { label: { fi: 'I · Valloitus', en: 'I · The Conquest' }, ids: ['visenya', 'aegon-i', 'rhaenys-i', 'orys-baratheon'] },
+      { label: { fi: 'II · Valloittajan pojat', en: 'II · Sons of the Conqueror' }, ids: ['maegor', 'aenys'] },
+      { label: { fi: 'III · Vanha kuningas', en: 'III · The Old King' }, ids: ['jaehaerys-i', 'alysanne'] },
+      { label: { fi: 'IV · Baelon Urhea', en: 'IV · Baelon the Brave' }, ids: ['baelon'] },
+      { label: { fi: 'V · Veljekset ja hovi', en: 'V · Brothers and the court' }, ids: ['daemon-t', 'viserys-i', 'alicent', 'corlys'] },
+      { label: { fi: 'VI · Lohikäärmeiden tanssi', en: 'VI · Dance of the Dragons' }, ids: ['rhaenyra', 'aegon-ii', 'aemond'] },
+      { label: { fi: 'VII · Lohikäärmerutto', en: 'VII · The Dragonbane' }, ids: ['aegon-iii'] },
+      { label: { fi: 'VIII · Egg, neljä sukupolvea myöhemmin', en: 'VIII · Egg, four generations later' }, ids: ['aegon-v'] },
+      { label: { fi: 'IX · Hullu kuningas ja suursuvut', en: 'IX · The Mad King and the great houses' }, ids: ['rhaella', 'aerys-ii', 'rickard-stark', 'tywin-l'] },
+      { label: { fi: 'X · Kapinan sukupolvi', en: 'X · The rebellion generation' }, ids: ['daenerys', 'rhaegar', 'lyanna', 'ned-stark', 'catelyn', 'robert-b', 'cersei', 'jaime-l', 'tyrion-l'] },
+      { label: { fi: 'XI · Lapset', en: 'XI · The children' }, ids: ['jon-snow', 'robb-stark', 'sansa', 'arya', 'bran-stark', 'rickon'] }
     ];
 
     const FAMILY_LINKS = [
-      { from: 'visenya', to: 'aegon-i', type: 'marriage' }, { from: 'aegon-i', to: 'rhaenys-i', type: 'marriage' },
-      { from: 'viserys-i', to: 'alicent', type: 'marriage' }, { from: 'daemon-t', to: 'rhaenyra', type: 'marriage' },
-      { from: 'ned-stark', to: 'catelyn', type: 'marriage' }, { from: 'robert-b', to: 'cersei', type: 'marriage' },
-      { from: 'rhaegar', to: 'lyanna', type: 'secret' }, { from: 'rhaegar', to: 'jon-snow', type: 'secret' }, { from: 'lyanna', to: 'jon-snow', type: 'secret' },
-      { from: 'rhaenys-i', to: 'jaehaerys-i', type: 'parent' }, { from: 'jaehaerys-i', to: 'viserys-i', type: 'parent' },
-      { from: 'viserys-i', to: 'rhaenyra', type: 'parent' }, { from: 'alicent', to: 'aegon-ii', type: 'parent' },
-      { from: 'alicent', to: 'aemond', type: 'parent' }, { from: 'rhaenyra', to: 'aegon-iii', type: 'parent' },
-      { from: 'aegon-iii', to: 'aegon-v', type: 'parent' }, { from: 'aegon-v', to: 'aerys-ii', type: 'parent' },
-      { from: 'aerys-ii', to: 'rhaegar', type: 'parent' }, { from: 'aerys-ii', to: 'daenerys', type: 'parent' },
-      { from: 'rickard-stark', to: 'lyanna', type: 'parent' }, { from: 'rickard-stark', to: 'ned-stark', type: 'parent' },
-      { from: 'tywin-l', to: 'cersei', type: 'parent' }, { from: 'tywin-l', to: 'jaime-l', type: 'parent' }, { from: 'tywin-l', to: 'tyrion-l', type: 'parent' },
-      { from: 'ned-stark', to: 'robb-stark', type: 'parent' }, { from: 'ned-stark', to: 'sansa', type: 'parent' },
-      { from: 'ned-stark', to: 'arya', type: 'parent' }, { from: 'ned-stark', to: 'bran-stark', type: 'parent' }
+      { from: 'visenya', to: 'aegon-i', type: 'marriage' },
+      { from: 'aegon-i', to: 'rhaenys-i', type: 'marriage' },
+      { from: 'aegon-i', to: 'orys-baratheon', type: 'kin', via: { fi: 'velipuoli?', en: 'half-brother?' } },
+      { from: 'visenya', to: 'maegor', type: 'parent' },
+      { from: 'aegon-i', to: 'maegor', type: 'parent' },
+      { from: 'aegon-i', to: 'aenys', type: 'parent' },
+      { from: 'rhaenys-i', to: 'aenys', type: 'parent' },
+      { from: 'aenys', to: 'jaehaerys-i', type: 'parent' },
+      { from: 'jaehaerys-i', to: 'alysanne', type: 'marriage' },
+      { from: 'jaehaerys-i', to: 'baelon', type: 'parent' },
+      { from: 'alysanne', to: 'baelon', type: 'parent' },
+      { from: 'baelon', to: 'viserys-i', type: 'parent' },
+      { from: 'baelon', to: 'daemon-t', type: 'parent' },
+      { from: 'viserys-i', to: 'alicent', type: 'marriage' },
+      { from: 'daemon-t', to: 'rhaenyra', type: 'marriage' },
+      { from: 'viserys-i', to: 'rhaenyra', type: 'parent' },
+      { from: 'viserys-i', to: 'aegon-ii', type: 'parent' },
+      { from: 'alicent', to: 'aegon-ii', type: 'parent' },
+      { from: 'viserys-i', to: 'aemond', type: 'parent' },
+      { from: 'alicent', to: 'aemond', type: 'parent' },
+      { from: 'rhaenyra', to: 'aegon-iii', type: 'parent' },
+      { from: 'daemon-t', to: 'aegon-iii', type: 'parent' },
+      { from: 'aegon-iii', to: 'aegon-v', type: 'descent', via: { fi: 'Viserys II → Aegon IV → Daeron II → Maekar I', en: 'Viserys II → Aegon IV → Daeron II → Maekar I' } },
+      { from: 'aegon-v', to: 'aerys-ii', type: 'descent', via: { fi: 'Jaehaerys II:n kautta', en: 'via Jaehaerys II' } },
+      { from: 'aegon-v', to: 'rhaella', type: 'descent', via: { fi: 'Jaehaerys II:n kautta', en: 'via Jaehaerys II' } },
+      { from: 'aerys-ii', to: 'rhaella', type: 'marriage' },
+      { from: 'aerys-ii', to: 'rhaegar', type: 'parent' },
+      { from: 'rhaella', to: 'rhaegar', type: 'parent' },
+      { from: 'aerys-ii', to: 'daenerys', type: 'parent' },
+      { from: 'rhaella', to: 'daenerys', type: 'parent' },
+      { from: 'rickard-stark', to: 'lyanna', type: 'parent' },
+      { from: 'rickard-stark', to: 'ned-stark', type: 'parent' },
+      { from: 'ned-stark', to: 'catelyn', type: 'marriage' },
+      { from: 'tywin-l', to: 'cersei', type: 'parent' },
+      { from: 'tywin-l', to: 'jaime-l', type: 'parent' },
+      { from: 'tywin-l', to: 'tyrion-l', type: 'parent' },
+      { from: 'robert-b', to: 'cersei', type: 'marriage' },
+      { from: 'ned-stark', to: 'robb-stark', type: 'parent' },
+      { from: 'catelyn', to: 'robb-stark', type: 'parent' },
+      { from: 'ned-stark', to: 'sansa', type: 'parent' },
+      { from: 'catelyn', to: 'sansa', type: 'parent' },
+      { from: 'ned-stark', to: 'arya', type: 'parent' },
+      { from: 'catelyn', to: 'arya', type: 'parent' },
+      { from: 'ned-stark', to: 'bran-stark', type: 'parent' },
+      { from: 'catelyn', to: 'bran-stark', type: 'parent' },
+      { from: 'ned-stark', to: 'rickon', type: 'parent' },
+      { from: 'catelyn', to: 'rickon', type: 'parent' },
+      { from: 'ned-stark', to: 'jon-snow', type: 'foster', via: { fi: 'kasvatti poikanaan', en: 'raised as his son' } },
+      { from: 'rhaegar', to: 'lyanna', type: 'secretunion' },
+      { from: 'rhaegar', to: 'jon-snow', type: 'secret' },
+      { from: 'lyanna', to: 'jon-snow', type: 'secret' }
     ];
 
-    // Force-Directed Relationship Graph Data
+
+    // Force-Directed Relationship Graph Data    // Force-Directed Relationship Graph Data
     const GRAPH_NODES = [
       { id: 'baelish', name: 'Petyr Baelish', house: 'others', x: 420, y: 260, vx: 0, vy: 0 },
       { id: 'ned', name: 'Ned Stark', house: 'stark', x: 250, y: 180, vx: 0, vy: 0 },
@@ -1134,7 +1212,7 @@
     // =========================================================================
     const DRAGONS = [
       { id: 'balerion', name: { fi: 'Balerion', en: 'Balerion' }, alias: { fi: 'Musta kauhu', en: 'The Black Dread' }, length: 110, wingspan: 145, shoulder: 24, color: '#9b1c24', era: '126 BC – 94 AC', riders: { fi: 'Aegon I, Maegor I, Viserys I', en: 'Aegon I, Maegor I, Viserys I' }, locId: 'kings-landing', status: { fi: 'Kuoli vanhuuteen 94 AC', en: 'Died of old age 94 AC' } },
-      { id: 'vhagar', name: { fi: 'Vhagar', en: 'Vhagar' }, alias: { fi: 'Lohikäärmeiden tanssi', en: 'Dance of the Dragons Era' }, length: 90, wingspan: 120, shoulder: 20, color: '#4d7c0f', era: '52 BC – 130 AC', riders: { fi: 'Visenya, Laena Velaryon, Aemond', en: 'Visenya, Laena Velaryon, Aemond' }, locId: 'harrenhal', status: { fi: 'Kuoli Jumalten silmässä 130 AC', en: 'Died above the Gods Eye 130 AC' } },
+      { id: 'vhagar', name: { fi: 'Vhagar', en: 'Vhagar' }, alias: { fi: 'Tanssin suurin lohikäärme', en: 'Largest dragon of the Dance' }, length: 90, wingspan: 120, shoulder: 20, color: '#4d7c0f', era: '52 BC – 130 AC', riders: { fi: 'Visenya, Laena Velaryon, Aemond', en: 'Visenya, Laena Velaryon, Aemond' }, locId: 'harrenhal', status: { fi: 'Kuoli Jumalten silmässä 130 AC', en: 'Died above the Gods Eye 130 AC' } },
       { id: 'vermithor', name: { fi: 'Vermithor', en: 'Vermithor' }, alias: { fi: 'Pronssiraivo', en: 'The Bronze Fury' }, length: 76, wingspan: 100, shoulder: 16, color: '#b45309', era: '34 – 130 AC', riders: { fi: 'Jaehaerys I, Hugh Hammer', en: 'Jaehaerys I, Hugh Hammer' }, locId: 'dragonstone', status: { fi: 'Kuoli Tumbletonissa 130 AC', en: 'Died at Tumbleton 130 AC' } },
       { id: 'meraxes', name: { fi: 'Meraxes', en: 'Meraxes' }, alias: { fi: 'Aegonin valloitus', en: "Aegon's Conquest" }, length: 72, wingspan: 95, shoulder: 15.5, color: '#64748b', era: '~84 BC – 10 AC', riders: { fi: 'Rhaenys Targaryen', en: 'Rhaenys Targaryen' }, locId: 'sunspear', status: { fi: 'Ammuttiin alas Dornen Helvetinlinnassa 10 AC', en: 'Shot down at Hellholt, Dorne 10 AC' } },
       { id: 'cannibal', name: { fi: 'Kannibaali', en: 'The Cannibal' }, alias: { fi: 'Villi lohikäärme', en: 'Wild Dragon of Dragonstone' }, length: 68, wingspan: 88, shoulder: 14.5, color: '#334155', era: '~20 BC – 130+ AC', riders: { fi: 'Ei koskaan ratsastajaa (Villi)', en: 'Unclaimed (Wild)' }, locId: 'dragonstone', status: { fi: 'Katosi Lohikäärmeiden tanssin jälkeen', en: 'Vanished after the Dance of the Dragons' } },
@@ -1148,7 +1226,7 @@
     const SWORDS = [
       { name: 'Blackfyre', origin: 'Valyria', lineage: ['Aegon I', 'Maegor I', 'Jaehaerys I', 'Aegon IV', 'Daemon Blackfyre', 'Golden Company (?)'], desc: { fi: 'Targaryen-kuninkaiden symboli; annettiin äpärälle Daemon Blackfyrelle, mikä sytytti kapinat.', en: 'Bastard sword of Targaryen kings; gifted to Daemon Blackfyre, sparking the rebellions.' } },
       { name: 'Dark Sister', origin: 'Valyria', lineage: ['Visenya Targaryen', 'Daemon Targaryen', 'Aemon the Dragonknight', 'Brynden "Bloodraven" Rivers'], desc: { fi: 'Visenyan ja Daemonin kapeateräinen miekka; katosi Muurin taakse Bloodravenin mukana.', en: 'Slender blade of Visenya and Daemon; lost beyond the Wall with Bloodraven.' } },
-      { name: 'Ice → Oathkeeper & Widow\'s Wail', origin: 'Valyria / Winterfell', lineage: ['House Stark (400+ yrs)', 'Eddard Stark', 'Tywin Lannister (melted)', 'Brienne of Tarth & Jaime Lannister'], desc: { fi: 'Starkien jättimiekka, jonka Tywin sulatti kahdeksi miekaksi Punaisen häiden jälkeen.', en: 'Ancestral Stark greatsword melted by Tywin into Oathkeeper and Widow\'s Wail.' } },
+      { name: 'Ice → Oathkeeper & Widow\'s Wail', origin: 'Valyria / Winterfell', lineage: ['House Stark (400+ yrs)', 'Eddard Stark', 'Tywin Lannister (melted)', 'Brienne of Tarth & Jaime Lannister'], desc: { fi: 'Starkien jättimiekka, jonka Tywin sulatti kahdeksi miekaksi Nedin teloituksen jälkeen — ennen Joffreyn häitä, ei Punaisten häiden jälkeen.', en: 'Ancestral Stark greatsword, melted by Tywin into Oathkeeper and Widow\'s Wail after Ned\'s execution and before Joffrey\'s wedding.' } },
       { name: 'Longclaw', origin: 'Bear Island', lineage: ['House Mormont (500 yrs)', 'Jeor Mormont', 'Jon Snow'], desc: { fi: 'Jeor Mormontin Jon Snow\'lle lahjoittama susipäinen miekka, joka tuhosi Valkeita kulkijoita.', en: 'Gifted by Jeor Mormont to Jon Snow; forged with a white direwolf pommel.' } },
       { name: 'Heartsbane', origin: 'Horn Hill', lineage: ['House Tarly', 'Randyll Tarly', 'Samwell Tarly', 'Jorah Mormont'], desc: { fi: 'Tarly-suvun jättimiekka, jolla Jorah Mormont puolusti Daenerystä Talvivaarassa.', en: 'Ancestral Tarly greatsword wielded by Jorah Mormont at the Battle of Winterfell.' } },
       { name: 'Dawn', origin: 'Fallen Star (Starfall)', lineage: ['House Dayne', 'Ser Arthur Dayne (Sword of the Morning)', 'Returned to Starfall by Ned Stark'], desc: { fi: 'Tähdenlennon metallista taottu maidonvalkea miekka, yhtä terävä kuin valyrialainen teräs.', en: 'Pale blade forged from the heart of a fallen star, equal to Valyrian steel.' } }
@@ -1157,12 +1235,12 @@
     const PROPHECIES = [
       { id: 'p-aegon', title: { fi: 'Aegonin uni (Jään ja tulen laulu)', en: "Aegon's Dream (Song of Ice & Fire)" }, status: { fi: 'Osittain toteutunut', en: 'Partially Fulfilled' }, eventId: 'ev-aegon-dream', text: { fi: '”Kun Suuri talvi saapuu, koko Westerosin on yhdistyttävä Targaryen-hallitsijan alle.”', en: '“From my blood come the Prince That Was Promised, and his will be the Song of Ice and Fire.”' } },
       { id: 'p-ptwp', title: { fi: 'Luvattu prinssi / Azor Ahai', en: 'The Prince That Was Promised / Azor Ahai' }, status: { fi: 'Tulkinnanvarainen (Jon / Dany / Arya)', en: 'Debated (Jon / Dany / Arya)' }, eventId: 'ev-winterfell-battle', text: { fi: '”Suolan ja savun keskeltä syntyvä sankari herättää lohikäärmeet kivestä ja karkottaa pimeyden.”', en: '“Born amidst salt and smoke to wake dragons out of stone and end the Long Night.”' } },
-      { id: 'p-valonqar', title: { fi: 'Valonqar-ennustus (Maggy Sammakko)', en: 'The Valonqar Prophecy (Maggy the Frog)' }, status: { fi: 'Kirjoissa avoin / TV:ssä Jaime & Cersei', en: 'Open in Books / Jaime & Cersei in TV' }, eventId: 'ev-ned-execution', text: { fi: '”Kultaisia ovat heidän kruununsa ja käärinliinansa. Lopulta valonqar (pikkuveli) kietoo kätensä kaulasi ympärille.”', en: '“Gold shall be their crowns and gold their shrouds. And when your tears have drowned you, the valonqar shall wrap his hands about your throat.”' } },
+      { id: 'p-valonqar', title: { fi: 'Valonqar-ennustus (Maggy Sammakko)', en: 'The Valonqar Prophecy (Maggy the Frog)' }, status: { fi: 'Kirjoissa avoin / TV:ssä Jaime ja Cersei', en: 'Open in the books / Jaime and Cersei on TV' }, eventId: 'ev-winterfell-battle', text: { fi: '”Kultaisia ovat heidän kruununsa ja käärinliinansa. Lopulta valonqar (pikkuveli) kietoo kätensä kaulasi ympärille.”', en: '“Gold shall be their crowns and gold their shrouds. And when your tears have drowned you, the valonqar shall wrap his hands about your throat.”' } },
       { id: 'p-heads', title: { fi: 'Lohikäärmeellä on kolme päätä', en: 'The Dragon Has Three Heads' }, status: { fi: 'Aegon + sisaret / Daeneryksen 3 lohikäärmettä', en: 'Aegon + Sisters / Daenerys\'s 3 Dragons' }, eventId: 'ev-tower-joy', text: { fi: 'Rhaegar uskoi tarvitsevansa kolme lasta täyttääkseen ennustuksen – mikä johti Lyannan ja Jonin syntymään.', en: 'Rhaegar believed he needed three children to fulfill the prophecy, leading directly to Jon Snow.' } }
     ];
 
     const COMPARE_WARS = {
-      'dance': { name: { fi: 'Lohikäärmeiden tanssi', en: 'Dance of the Dragons' }, years: '129–131 AC', factions: { fi: 'Mustat (Rhaenyra) vs. Vihreät (Aegon II)', en: 'Blacks (Rhaenyra) vs. Greens (Aegon II)' }, dragons: '18+ dragons', battles: { fi: 'Rook\'s Rest, Gullet, Gods Eye, Tumbleton', en: 'Rook\'s Rest, Gullet, Gods Eye, Tumbleton' }, outcome: { fi: 'Lohikäärmeet kuolivat sukupuuttoon; Aegon III kuninkaaksi.', en: 'Extinction of dragons; Aegon III crowned.' } },
+      'dance': { name: { fi: 'Lohikäärmeiden tanssi', en: 'Dance of the Dragons' }, years: '129–131 AC', factions: { fi: 'Mustat (Rhaenyra) vs. Vihreät (Aegon II)', en: 'Blacks (Rhaenyra) vs. Greens (Aegon II)' }, dragons: '18+ dragons', battles: { fi: 'Rook\'s Rest, Gullet, Gods Eye, Tumbleton', en: 'Rook\'s Rest, Gullet, Gods Eye, Tumbleton' }, outcome: { fi: 'Aegon III kuninkaaksi. Lohikäärmeet kuihtuivat; viimeinen kuoli 153 AC.', en: 'Aegon III was crowned. The dragons dwindled; the last died in 153 AC.' } },
       'wot5k': { name: { fi: 'Viiden kuninkaan sota', en: 'War of the Five Kings' }, years: '298–300 AC', factions: { fi: 'Lannister, Stark, Baratheon (Stannis/Renly), Greyjoy', en: 'Lannister, Stark, Baratheon (Stannis/Renly), Greyjoy' }, dragons: '0 (3 hatchlings in Essos)', battles: { fi: 'Mustavirta, Kuiskaava metsä, Punaiset häät', en: 'Blackwater, Whispering Wood, Red Wedding' }, outcome: { fi: 'Lannister-Tyrell-liitto hallitsee; Westeros raunioina talven edellä.', en: 'Lannister-Tyrell dominance; realm shattered before winter.' } },
       'rebellion': { name: { fi: 'Robertin kapina', en: "Robert's Rebellion" }, years: '282–283 AC', factions: { fi: 'Baratheon-Stark-Arryn-Tully vs. Targaryen', en: 'Baratheon-Stark-Arryn-Tully vs. Targaryen' }, dragons: '0', battles: { fi: 'Kellojen taistelu, Kolmikärki, Kuninkaansataman ryöstö', en: 'Battle of the Bells, Trident, Sack of King\'s Landing' }, outcome: { fi: '283 vuotta kestänyt Targaryen-dynastia kaatui; Robert kuninkaaksi.', en: '283-year Targaryen dynasty fell; Robert Baratheon crowned.' } },
       'conquest': { name: { fi: 'Aegonin valloitus', en: "Aegon's Conquest" }, years: '2 BC–1 AC', factions: { fi: 'Targaryen vs. 7 itsenäistä kuningaskuntaa', en: 'Targaryen vs. 7 Independent Kingdoms' }, dragons: '3 (Balerion, Vhagar, Meraxes)', battles: { fi: 'Harrenhalin poltto, Tulikenttä', en: 'Burning of Harrenhal, Field of Fire' }, outcome: { fi: 'Kuusi kuningaskuntaa yhdistyi Rautavaltaistuimen alle.', en: 'Six kingdoms united under the Iron Throne.' } }
@@ -1173,8 +1251,8 @@
     // =========================================================================
     const WORKS = [
       { id: 'w-got-tv', format: 'tv', targaryen: false, title: { fi: 'Game of Thrones (TV-sarja, S1–S8)', en: 'Game of Thrones (TV Series, S1–S8)' }, releaseYear: 2011, releaseLabel: '2011–2019', chronoOrder: 70, inUniverse: '298–305 AC', eraId: 'era7' },
-      { id: 'w-hotd-tv', format: 'tv', targaryen: true, title: { fi: 'House of the Dragon (TV-sarja, S1–S4)', en: 'House of the Dragon (TV Series, S1–S4)' }, releaseYear: 2022, releaseLabel: '2022–2028', chronoOrder: 40, inUniverse: '101–131 AC', eraId: 'era4' },
-      { id: 'w-akotsk-tv', format: 'tv', targaryen: true, title: { fi: 'A Knight of the Seven Kingdoms (TV)', en: 'A Knight of the Seven Kingdoms (TV)' }, releaseYear: 2026, releaseLabel: '2026–2028', chronoOrder: 50, inUniverse: '209–212 AC', eraId: 'era5' },
+      { id: 'w-hotd-tv', format: 'tv', targaryen: true, title: { fi: 'House of the Dragon (TV, kaudet 1–3; 4. tulossa)', en: 'House of the Dragon (TV, seasons 1–3 aired; season 4 to come)' }, releaseYear: 2022, releaseLabel: '2022–', chronoOrder: 40, inUniverse: '101–131 AC', eraId: 'era4' },
+      { id: 'w-akotsk-tv', format: 'tv', targaryen: true, title: { fi: 'A Knight of the Seven Kingdoms (TV, kausi 1)', en: 'A Knight of the Seven Kingdoms (TV, season 1)' }, releaseYear: 2026, releaseLabel: '2026–', chronoOrder: 50, inUniverse: '209–212 AC', eraId: 'era5' },
       { id: 'w-aegon-film', format: 'film', targaryen: true, title: { fi: "Aegon's Conquest (Elokuva)", en: "Aegon's Conquest (Feature Film)" }, releaseYear: 2029, releaseLabel: '2029 (Tulossa)', chronoOrder: 30, inUniverse: '2 BC–1 AC', eraId: 'era3' },
       { id: 'w-madking-stage', format: 'stage', targaryen: true, title: { fi: 'The Mad King (RSC Näytelmä)', en: 'The Mad King (RSC Stage Play)' }, releaseYear: 2026, releaseLabel: '2026', chronoOrder: 60, inUniverse: '281–283 AC', eraId: 'era6' },
       { id: 'w-book-twoiaf', format: 'book', targaryen: true, title: { fi: 'The World of Ice & Fire', en: 'The World of Ice & Fire' }, releaseYear: 2014, releaseLabel: '2014', chronoOrder: 10, inUniverse: '12,000 BC–298 AC', eraId: 'era1' },
@@ -1185,8 +1263,8 @@
       { id: 'w-book-asos', format: 'book', targaryen: false, title: { fi: 'Miekkamyrsky (ASOIAF 3)', en: 'A Storm of Swords (ASOIAF 3)' }, releaseYear: 2000, releaseLabel: '2000', chronoOrder: 73, inUniverse: '299–300 AC', eraId: 'era7' },
       { id: 'w-book-affc', format: 'book', targaryen: false, title: { fi: 'Korppien kestit (ASOIAF 4)', en: 'A Feast for Crows (ASOIAF 4)' }, releaseYear: 2005, releaseLabel: '2005', chronoOrder: 81, inUniverse: '300 AC', eraId: 'era8' },
       { id: 'w-book-adwd', format: 'book', targaryen: false, title: { fi: 'Lohikäärmetanssi (ASOIAF 5)', en: 'A Dance with Dragons (ASOIAF 5)' }, releaseYear: 2011, releaseLabel: '2011', chronoOrder: 82, inUniverse: '300 AC', eraId: 'era8' },
-      { id: 'w-book-twow', format: 'book', targaryen: false, title: { fi: 'The Winds of Winter (ASOIAF 6)', en: 'The Winds of Winter (ASOIAF 6)' }, releaseYear: 2028, releaseLabel: 'Työn alla', chronoOrder: 83, inUniverse: '300+ AC', eraId: 'era8' },
-      { id: 'w-book-ados', format: 'book', targaryen: false, title: { fi: 'A Dream of Spring (ASOIAF 7)', en: 'A Dream of Spring (ASOIAF 7)' }, releaseYear: 2032, releaseLabel: 'Suunnitteilla', chronoOrder: 84, inUniverse: '301+ AC', eraId: 'era8' }
+      { id: 'w-book-twow', format: 'book', targaryen: false, title: { fi: 'The Winds of Winter (ASOIAF 6)', en: 'The Winds of Winter (ASOIAF 6)' }, releaseYear: 0, releaseLabel: { fi: 'Julkaisematon', en: 'Unpublished' }, chronoOrder: 83, inUniverse: '300+ AC', eraId: 'era8' },
+      { id: 'w-book-ados', format: 'book', targaryen: false, title: { fi: 'A Dream of Spring (ASOIAF 7)', en: 'A Dream of Spring (ASOIAF 7)' }, releaseYear: 0, releaseLabel: { fi: 'Julkaisematon', en: 'Unpublished' }, chronoOrder: 84, inUniverse: '301+ AC', eraId: 'era8' }
     ];
 
     // =========================================================================
@@ -1233,6 +1311,16 @@
     // =========================================================================
     // 9. APPLICATION STATE (With localStorage Persistence)
     // =========================================================================
+    function safeLoad(key) {
+      try {
+        const v = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(v) ? v : [];
+      } catch (err) { return []; }
+    }
+    function safeSave(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (err) {}
+    }
+
     const state = {
       lang: 'fi',
       activeView: 'tree',
@@ -1242,6 +1330,11 @@
       mediaFilter: 'all',
       factionFilter: 'all',
       mapZoom: 1,
+      mapPanX: 0,
+      mapPanY: 0,
+      familyZoom: 1,
+      familyZoomLocked: false,
+      graphFitW: 0,
       selectedLocationId: 'kings-landing',
       tmYear: 305,
       tmPlaying: false,
@@ -1255,8 +1348,8 @@
       compareWarB: 'wot5k',
       archiveFormat: 'all',
       archiveSort: 'chrono',
-      watchedWorks: JSON.parse(localStorage.getItem('got_watched_v3') || '[]'),
-      forgedLinks: JSON.parse(localStorage.getItem('got_chain_v3') || '[]'),
+      watchedWorks: safeLoad('got_watched_v3'),
+      forgedLinks: safeLoad('got_chain_v3'),
       activeQuizCat: null,
       quizStep: 0,
       quizScore: 0,
@@ -1266,6 +1359,10 @@
     };
 
     const t = (key) => UI[state.lang][key] || key;
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
 
     function isSpoiled(level) {
       if (!level || state.spoilerShield === 'all') return false;
@@ -1281,18 +1378,8 @@
     }
 
     // Inline SVG House Sigils
-    function getHouseSigilSVG(house) {
-      const icons = {
-        targaryen: `<svg class="w-3.5 h-3.5 inline-block shrink-0 text-red-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C9 6 6 8 6 13a6 6 0 0012 0c0-5-3-7-6-11z"/></svg>`,
-        stark: `<svg class="w-3.5 h-3.5 inline-block shrink-0 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"/></svg>`,
-        lannister: `<svg class="w-3.5 h-3.5 inline-block shrink-0 text-valyrianBright" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5z"/></svg>`,
-        baratheon: `<svg class="w-3.5 h-3.5 inline-block shrink-0 text-yellow-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22v-8m0 0l-5-5m5 5l5-5"/></svg>`,
-        hightower: `<svg class="w-3.5 h-3.5 inline-block shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="currentColor"><path d="M9 21V9l3-6 3 6v12H9z"/></svg>`,
-        velaryon: `<svg class="w-3.5 h-3.5 inline-block shrink-0 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12c3-4 6 4 10 0s7-4 10 0"/></svg>`,
-        martell: `<svg class="w-3.5 h-3.5 inline-block shrink-0 text-orange-400" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>`,
-        tyrell: `<svg class="w-3.5 h-3.5 inline-block shrink-0 text-lime-400" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>`
-      };
-      return icons[house] || `<svg class="w-3.5 h-3.5 inline-block shrink-0 text-slate-400" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>`;
+    function getHouseSigilSVG(house, size) {
+      return window.crestSVG ? window.crestSVG(house, size || 18) : '';
     }
 
     function getHouseStyle(house) {
@@ -1340,6 +1427,8 @@
       }));
     }
 
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     function animateAmbient() {
       actx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
       const isEmbers = state.ambientMode === 'embers';
@@ -1359,7 +1448,7 @@
         actx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         actx.fill();
       });
-      requestAnimationFrame(animateAmbient);
+      if (!reduceMotion) requestAnimationFrame(animateAmbient);
     }
 
     let audioCtx = null, noiseNode = null, filterNode = null, gainNode = null;
@@ -1420,6 +1509,17 @@
     // =========================================================================
     function renderHeaderAndLabels() {
       document.documentElement.lang = state.lang;
+      document.title = state.lang === 'fi'
+        ? 'Jään ja tulen kronikka — aikajana, kartta ja sukupuut'
+        : 'Chronicles of Ice and Fire — timeline, map and family trees';
+      const ambientBtn = document.getElementById('ambient-toggle');
+      if (ambientBtn) ambientBtn.setAttribute('aria-label', state.lang === 'fi' ? 'Vaihda kipinät tai lumi' : 'Toggle embers or snow');
+      const audioBtn = document.getElementById('audio-toggle');
+      if (audioBtn) audioBtn.setAttribute('aria-label', state.audioOn ? (state.lang === 'fi' ? 'Sulje ääni' : 'Mute ambience') : (state.lang === 'fi' ? 'Soita taustaääni' : 'Play ambience'));
+      const langBtn = document.getElementById('btn-lang');
+      if (langBtn) langBtn.setAttribute('aria-label', state.lang === 'fi' ? 'Vaihda kieli englanniksi' : 'Switch language to Finnish');
+      const searchEl = document.getElementById('global-search');
+      if (searchEl) searchEl.setAttribute('aria-label', state.lang === 'fi' ? 'Haku' : 'Search');
       document.getElementById('app-title').textContent = t('appTitle');
       document.getElementById('app-subtitle').textContent = t('appSubtitle');
       document.getElementById('global-search').placeholder = t('searchPlaceholder');
@@ -1503,7 +1603,36 @@
     // =========================================================================
     // 12. VIEW 1: TIMELINE & CAUSALITY
     // =========================================================================
+    const HOUSE_WORDS = {
+      targaryen: { name: 'Targaryen', words: { fi: 'Tuli ja veri', en: 'Fire and Blood' } },
+      stark: { name: 'Stark', words: { fi: 'Talvi on tulossa', en: 'Winter Is Coming' } },
+      lannister: { name: 'Lannister', words: { fi: 'Kuulkaa minun karjuntani', en: 'Hear Me Roar' } },
+      baratheon: { name: 'Baratheon', words: { fi: 'Meidän on raivo', en: 'Ours Is the Fury' } },
+      tyrell: { name: 'Tyrell', words: { fi: 'Kasvaen vahvoiksi', en: 'Growing Strong' } },
+      martell: { name: 'Martell', words: { fi: 'Ei kumarreta, ei taivuta, ei murreta', en: 'Unbowed, Unbent, Unbroken' } },
+      greyjoy: { name: 'Greyjoy', words: { fi: 'Me emme kylvä', en: 'We Do Not Sow' } },
+      arryn: { name: 'Arryn', words: { fi: 'Ylhäisenä kuin kunnia', en: 'As High as Honor' } },
+      tully: { name: 'Tully', words: { fi: 'Perhe, velvollisuus, kunnia', en: 'Family, Duty, Honor' } },
+      hightower: { name: 'Hightower', words: { fi: 'Me valaisemme tien', en: 'We Light the Way' } },
+      velaryon: { name: 'Velaryon', words: { fi: 'Vanha, aito, rohkea', en: 'The Old, the True, the Brave' } },
+      others: { name: 'Toiset', words: { fi: 'Valkeat kulkijat', en: 'The Others' } },
+      convergence: { name: 'Jää & tuli', words: { fi: 'Jään ja tulen laulu', en: 'The song of ice and fire' } }
+    };
+
+    function renderHouseStrip() {
+      const el = document.getElementById('house-strip');
+      if (!el) return;
+      el.setAttribute('aria-label', state.lang === 'fi' ? 'Suurhuoneet' : 'Great houses');
+      const ids = ['targaryen', 'stark', 'lannister', 'baratheon', 'tyrell', 'martell', 'greyjoy', 'arryn', 'tully'];
+      el.innerHTML = ids.map((id) => {
+        const h = HOUSE_WORDS[id];
+        return `<div class="house-pill">${getHouseSigilSVG(id, 44)}<strong>${esc(h.name)}</strong><em>${esc(h.words[state.lang])}</em></div>`;
+      }).join('');
+    }
+
+
     function renderTreeView() {
+      renderHouseStrip();
       const mediaOpts = [
         { id: 'all', label: t('all') }, { id: 'tv', label: t('mediaTV') },
         { id: 'film', label: t('mediaFilm') }, { id: 'book', label: t('mediaBook') }, { id: 'stage', label: t('mediaStage') }
@@ -1523,9 +1652,9 @@
       `).join('');
 
       document.getElementById('era-jump-bar').innerHTML = ERAS.map((era) => `
-        <a href="#${era.id}" class="px-2.5 py-1.5 rounded-lg bg-obsidian/80 hover:bg-valyrian/15 border border-borderDark text-xs text-slate-300 hover:text-valyrianBright transition-all flex items-center gap-1.5">
+        <button type="button" onclick="jumpToEra('${era.id}')" class="px-2.5 py-1.5 rounded-lg bg-obsidian/80 hover:bg-valyrian/15 border border-borderDark text-xs text-slate-300 hover:text-valyrianBright transition-all flex items-center gap-1.5">
           <span class="font-cinzel font-bold text-valyrian">${era.num}.</span><span>${era.name[state.lang]}</span>
-        </a>
+        </button>
       `).join('');
 
       document.getElementById('tree-eras-container').innerHTML = ERAS.map((era) => {
@@ -1539,30 +1668,35 @@
             <div
               id="node-${ev.id}"
               data-event-id="${ev.id}"
+              role="button"
+              tabindex="0"
+              aria-label="${esc(ev.title[state.lang])}"
               onclick="if(this.classList.contains('spoiler-blur')){revealSpoiler(this);}else{openEventModal('${ev.id}');}"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"
               onmouseenter="highlightCausalChain('${ev.id}')"
               onmouseleave="clearCausalHighlight()"
-              class="event-node cursor-pointer glass-panel rounded-2xl p-4 flex flex-col justify-between gap-3 ${dimmed ? 'opacity-25' : ''} ${spoiled ? 'spoiler-blur' : ''}"
+              class="event-node chronicle-card cursor-pointer glass-panel rounded-2xl p-4 pl-5 flex flex-col justify-between gap-3 stripe-${ev.factions[0]} ${dimmed ? 'opacity-25' : ''} ${spoiled ? 'spoiler-blur' : ''}"
               title="${spoiled ? t('spoilerClickHint') : ''}"
             >
+              <div class="card-watermark" aria-hidden="true">${getHouseSigilSVG(ev.factions[0], 92)}</div>
               <div>
                 <div class="flex items-center justify-between gap-2 mb-2">
-                  <div class="flex items-center gap-1.5">${getHouseSigilSVG(ev.factions[0])}<span class="text-[11px] font-mono font-semibold text-valyrianBright">${ev.year}</span></div>
+                  <div class="flex items-center gap-1.5">${getHouseSigilSVG(ev.factions[0], 20)}<span class="text-[11px] font-mono font-semibold text-valyrianBright">${esc(ev.year)}</span></div>
                   <div class="flex gap-1">${ev.mediaTypes.map(getFormatBadge).join('')}</div>
                 </div>
-                <h4 class="font-cinzel text-sm sm:text-base font-bold text-slate-100 leading-snug">${ev.title[state.lang]}</h4>
-                <p class="text-xs text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">${ev.summary[state.lang]}</p>
+                <h4 class="font-cinzel text-sm sm:text-base font-bold text-slate-100 leading-snug">${esc(ev.title[state.lang])}</h4>
+                <p class="font-serifBody text-base text-slate-300 mt-1.5 line-clamp-3 leading-snug">${esc(ev.summary[state.lang])}</p>
               </div>
               <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-valyrian/15 text-[11px]">
-                ${loc ? `<button onclick="event.stopPropagation();jumpToMapLocation('${loc.id}')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-obsidian/80 hover:bg-valyrian/20 border border-valyrian/30 text-valyrianBright truncate max-w-[65%]">📍 ${loc.name[state.lang]}</button>` : '<span></span>'}
-                <span class="text-slate-400 font-medium shrink-0">TV / Book →</span>
+                ${loc ? `<button type="button" onclick="event.stopPropagation();jumpToMapLocation('${loc.id}')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-obsidian/80 hover:bg-valyrian/20 border border-valyrian/30 text-valyrianBright truncate max-w-[70%]">${esc(loc.name[state.lang])}</button>` : '<span></span>'}
+                <span class="text-slate-300 font-medium shrink-0">${state.lang === 'fi' ? 'Avaa' : 'Open'} →</span>
               </div>
             </div>
           `;
         }).join('');
 
         return `
-          <div id="${era.id}" class="scroll-mt-24">
+          <div id="${era.id}" class="era-block scroll-mt-24">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4 pb-2 border-b border-valyrian/35">
               <div>
                 <span class="font-cinzel text-xs font-bold px-2 py-0.5 rounded bg-obsidian border border-valyrian/40 text-valyrianBright">ERA ${era.num}</span>
@@ -1633,6 +1767,19 @@
     function formatYear(y) { return y < 0 ? `${Math.abs(y)} BC` : `${y} AC`; }
 
     function renderMapView() {
+      const mapLabels = {
+        'label-north': { fi: 'POHJOINEN', en: 'THE NORTH' },
+        'label-westeros': { fi: 'WESTEROS', en: 'WESTEROS' },
+        'label-essos': { fi: 'ESSOS', en: 'ESSOS' },
+        'label-dorne': { fi: 'DORNE', en: 'DORNE' },
+        'label-narrow': { fi: 'KAPEA MERI', en: 'THE NARROW SEA' },
+        'label-wall': { fi: 'MUURI', en: 'THE WALL' },
+        'label-scale': { fi: 'Kaavio · ei mittakaavassa', en: 'Schematic · not to scale' }
+      };
+      Object.entries(mapLabels).forEach(([id, bag]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = bag[state.lang];
+      });
       document.getElementById('tm-year-display').textContent = formatYear(state.tmYear);
       document.getElementById('tm-slider').value = state.tmYear;
       document.getElementById('tm-play-btn').textContent = state.tmPlaying ? '⏸ Pause' : '▶ Play';
@@ -1657,14 +1804,14 @@
       document.getElementById('map-markers-layer').innerHTML = Object.values(LOCATIONS).map((loc) => {
         const activeEvs = EVENTS.filter((ev) => ev.locationId === loc.id && ev.yearNum <= state.tmYear);
         const isSel = state.selectedLocationId === loc.id;
-        const dotColor = loc.house === 'stark' ? '#7eb8da' : loc.house === 'targaryen' ? '#e11d48' : '#f3d078';
+        const dotColor = loc.house === 'stark' ? '#7eb8da' : loc.house === 'targaryen' ? '#e11d48' : loc.house === 'lannister' ? '#f3d078' : loc.house === 'baratheon' ? '#f59e0b' : '#e7e5e4';
+        const showLabel = isSel || ['the-wall','winterfell','kings-landing','dragonstone','casterly-rock','oldtown','sunspear','braavos','meereen','highgarden'].includes(loc.id);
         return `
           <g class="map-marker" onclick="state.selectedLocationId='${loc.id}';renderMapView()">
             ${isSel || activeEvs.length ? `<circle cx="${loc.x}" cy="${loc.y}" r="${isSel ? 11 : 7}" fill="${dotColor}" opacity="0.35" class="${isSel ? 'map-pulse-ring' : ''}" />` : ''}
             <circle cx="${loc.x}" cy="${loc.y}" r="${isSel ? 7.5 : 5.5}" fill="${dotColor}" stroke="#0b0c10" stroke-width="2" />
-            <text x="${loc.x}" y="${loc.y - 11}" text-anchor="middle" fill="${isSel ? '#f3d078' : '#e2e8f0'}" font-family="Cinzel, serif" font-size="${isSel ? '11.5' : '9.5'}" font-weight="${isSel ? '700' : '600'}" style="text-shadow:0 2px 6px #000;">
-              ${loc.name[state.lang].split(' / ')[0].split(' & ')[0]}
-            </text>
+            <title>${esc(loc.name[state.lang])}</title>
+            ${showLabel ? `<text class="map-label" x="${loc.x}" y="${loc.y - 12}" text-anchor="middle" fill="${isSel ? '#f3d078' : '#f8fafc'}" font-family="Cinzel, serif" font-size="${isSel ? '12' : '10'}" font-weight="${isSel ? '700' : '600'}">${esc(loc.name[state.lang].split(' / ')[0].split(' & ')[0].split(' (')[0])}</text>` : ''}
           </g>
         `;
       }).join('');
@@ -1737,12 +1884,15 @@
     }
 
     function zoomMap(f) {
-      state.mapZoom = Math.min(2.2, Math.max(1, state.mapZoom * f));
-      document.getElementById('westeros-map-svg').style.transform = `scale(${state.mapZoom})`;
+      state.mapZoom = Math.min(2.8, Math.max(1, +(state.mapZoom * f).toFixed(3)));
+      if (state.mapZoom <= 1.001) { state.mapZoom = 1; state.mapPanX = 0; state.mapPanY = 0; }
+      applyMapTransform();
     }
     function resetMapZoom() {
       state.mapZoom = 1;
-      document.getElementById('westeros-map-svg').style.transform = 'scale(1)';
+      state.mapPanX = 0;
+      state.mapPanY = 0;
+      applyMapTransform();
     }
     function jumpToMapLocation(locId) {
       closeModal();
@@ -1768,54 +1918,279 @@
       else initForceGraph();
     }
 
+    function onCharacterClick(id) {
+      const el = document.getElementById(`char-${id}`);
+      if (el && el.classList.contains('spoiler-blur')) {
+        revealSpoiler(el);
+        return;
+      }
+      openCharacterModal(id);
+    }
+
+    function openCharacterModal(id) {
+      const c = CHARACTERS[id];
+      if (!c) return;
+      state.activeModal = `char:${id}`;
+      state._lastFocus = document.activeElement;
+      const houseName = (HOUSE_WORDS[c.house] && HOUSE_WORDS[c.house].name) || c.house;
+      document.getElementById('modal-badge').textContent = houseName;
+      document.getElementById('modal-badge').className = 'text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-valyrian/15 text-valyrianBright border border-valyrian/40';
+      document.getElementById('modal-year').textContent = c.lifespan;
+      const words = HOUSE_WORDS[c.house] ? HOUSE_WORDS[c.house].words[state.lang] : '';
+      const relNames = {
+        marriage: state.lang === 'fi' ? 'Avioliitto' : 'Marriage',
+        parent: state.lang === 'fi' ? 'Vanhempi / lapsi' : 'Parent / child',
+        descent: state.lang === 'fi' ? 'Sukulinja' : 'Line of descent',
+        foster: state.lang === 'fi' ? 'Kasvatus' : 'Foster',
+        secret: state.lang === 'fi' ? 'Salainen side' : 'Secret bond',
+        secretunion: state.lang === 'fi' ? 'Salainen liitto' : 'Secret union',
+        kin: state.lang === 'fi' ? 'Sukulaisuus' : 'Kinship',
+      };
+      const rels = FAMILY_LINKS.filter((l) => l.from === id || l.to === id).map((l) => {
+        const otherId = l.from === id ? l.to : l.from;
+        const other = CHARACTERS[otherId];
+        if (!other) return '';
+        const via = l.via ? ` · ${esc(l.via[state.lang])}` : '';
+        const arrow = l.from === id ? '→' : '←';
+        return `<button type="button" onclick="openCharacterModal('${other.id}')" class="w-full text-left bg-obsidian/70 hover:bg-valyrian/15 border border-borderDark rounded-lg p-2 text-xs text-slate-200">
+          <span class="text-valyrianBright">${esc(relNames[l.type] || l.type)}</span> ${arrow} ${esc(other.name)}${via}
+        </button>`;
+      }).join('');
+      document.getElementById('modal-content').innerHTML = `
+        <div class="flex items-start gap-4">
+          <div class="shrink-0">${getHouseSigilSVG(c.house, 72)}</div>
+          <div>
+            <h2 id="modal-heading" class="font-cinzel text-xl sm:text-2xl font-bold text-valyrianBright leading-snug">${esc(c.name)}</h2>
+            <p class="text-sm text-slate-300 mt-1">${esc(c.role[state.lang])}</p>
+            ${words ? `<p class="font-serifBody italic text-lg text-valyrianBright/90 mt-1">“${esc(words)}”</p>` : ''}
+          </div>
+        </div>
+        <p class="font-serifBody text-lg text-slate-200 leading-relaxed">${esc(c.note[state.lang])}</p>
+        <div class="space-y-2">
+          <h3 class="font-cinzel text-xs uppercase tracking-wider text-valyrian">${state.lang === 'fi' ? 'Siteet sukupuussa' : 'Links in the tree'}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${rels || `<p class="text-xs text-slate-500">${t('none')}</p>`}</div>
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+      const closeBtn = document.getElementById('modal-close');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function zoomFamily(factor) {
+      state.familyZoomLocked = true;
+      state.familyZoom = Math.min(1.8, Math.max(0.34, (state.familyZoom || 1) * factor));
+      applyFamilyZoom();
+    }
+
+    function resetFamilyZoom() {
+      state.familyZoomLocked = false;
+      const canvas = document.getElementById('family-canvas');
+      const vp = document.getElementById('family-viewport');
+      if (!canvas || !vp || !canvas.offsetWidth) return;
+      state.familyZoom = Math.max(0.72, Math.min(1, (vp.clientWidth - 8) / canvas.offsetWidth));
+      applyFamilyZoom();
+    }
+
+    function applyFamilyZoom() {
+      const canvas = document.getElementById('family-canvas');
+      const wrap = document.getElementById('family-scale-wrap');
+      if (!canvas || !wrap || !canvas.offsetWidth) return;
+      const z = state.familyZoom || 1;
+      canvas.style.position = 'absolute';
+      canvas.style.left = '0';
+      canvas.style.top = '0';
+      wrap.style.position = 'relative';
+      canvas.style.transform = `scale(${z})`;
+      canvas.style.transformOrigin = 'top left';
+      wrap.style.width = `${Math.ceil(canvas.offsetWidth * z)}px`;
+      wrap.style.height = `${Math.ceil(canvas.offsetHeight * z)}px`;
+      const hint = document.getElementById('family-scroll-hint');
+      const vp = document.getElementById('family-viewport');
+      if (hint && vp) {
+        const wider = canvas.offsetWidth * z > vp.clientWidth + 16;
+        hint.textContent = wider
+          ? (state.lang === 'fi' ? 'Vieritä sivuttain nähdäksesi koko rivin.' : 'Scroll sideways to see the full row.')
+          : '';
+      }
+      drawFamilyConnectors();
+    }
+
     function renderFamilyTree() {
+      const fitBtn = document.getElementById('btn-family-fit');
+      if (fitBtn) fitBtn.textContent = state.lang === 'fi' ? 'Sovita' : 'Fit';
+      const legend = [
+        ['#d4af37', false, state.lang === 'fi' ? 'Avioliitto' : 'Marriage'],
+        ['#cbd5e1', false, state.lang === 'fi' ? 'Vanhempi' : 'Parent'],
+        ['#d4af37', true, state.lang === 'fi' ? 'Hypätty sukupolvi' : 'Skipped generations'],
+        ['#e11d48', true, state.lang === 'fi' ? 'Salainen side' : 'Secret bond'],
+        ['#7eb8da', true, state.lang === 'fi' ? 'Kasvatus' : 'Foster'],
+      ];
+      const legendEl = document.getElementById('family-legend');
+      if (legendEl) {
+        legendEl.innerHTML = legend.map(([col, dashed, label]) => `
+          <span class="inline-flex items-center gap-1.5">
+            <span class="inline-block w-6" style="border-top:2px ${dashed ? 'dashed' : 'solid'} ${col}"></span>${esc(label)}
+          </span>
+        `).join('');
+      }
+
       document.getElementById('family-rows-container').innerHTML = FAMILY_GENERATIONS.map((gen) => `
         <div class="space-y-2.5">
-          <div class="text-[11px] font-cinzel uppercase tracking-widest text-valyrian/75 border-b border-valyrian/20 pb-1">${gen.label[state.lang]}</div>
-          <div class="flex flex-wrap items-center justify-around gap-4 py-1">
+          <div class="text-[11px] font-cinzel uppercase tracking-widest text-valyrian/90 border-b border-valyrian/25 pb-1">${esc(gen.label[state.lang])}</div>
+          <div class="flex flex-nowrap items-stretch justify-around gap-3 py-1">
             ${gen.ids.map((cid) => {
               const c = CHARACTERS[cid];
+              if (!c) return '';
               const sp = isSpoiled(c.spoilerLevel);
               return `
-                <div id="char-${c.id}" onclick="if(this.classList.contains('spoiler-blur'))revealSpoiler(this)" class="char-node cursor-pointer border rounded-xl px-3 py-2 min-w-[130px] text-center shadow-md ${getHouseStyle(c.house)} ${sp ? 'spoiler-blur' : ''}">
-                  <div class="flex justify-center mb-0.5">${getHouseSigilSVG(c.house)}</div>
-                  <div class="font-cinzel text-xs font-bold leading-tight">${c.name}</div>
-                  <div class="text-[10px] opacity-75 mt-0.5">${c.lifespan}</div>
-                </div>
+                <button type="button" id="char-${c.id}" onclick="onCharacterClick('${c.id}')" class="char-node border rounded-xl px-3 py-2.5 min-w-[146px] max-w-[188px] text-center shadow-md ${getHouseStyle(c.house)} ${sp ? 'spoiler-blur' : ''}">
+                  <div class="flex justify-center">${getHouseSigilSVG(c.house, 34)}</div>
+                  <div class="font-cinzel text-[13px] font-bold leading-tight mt-1">${esc(c.name)}</div>
+                  <div class="font-serifBody italic text-[13px] leading-tight opacity-90 mt-0.5">${esc(c.role[state.lang])}</div>
+                  <div class="text-[10px] font-mono opacity-70 mt-1">${esc(c.lifespan)}</div>
+                </button>
               `;
             }).join('')}
           </div>
         </div>
       `).join('');
-      requestAnimationFrame(drawFamilyConnectors);
+
+      requestAnimationFrame(() => {
+        if (!state.familyZoomLocked) resetFamilyZoom();
+        else applyFamilyZoom();
+      });
     }
 
     function drawFamilyConnectors() {
       if (state.activeView !== 'family' || state.familySubView !== 'tree') return;
       const canvas = document.getElementById('family-canvas');
       const svgGroup = document.getElementById('family-svg-paths');
-      if (!canvas || !svgGroup) return;
+      if (!canvas || !svgGroup || !canvas.offsetWidth) return;
       const cRect = canvas.getBoundingClientRect();
-      let html = '';
-      FAMILY_LINKS.forEach((l) => {
-        const e1 = document.getElementById(`char-${l.from}`), e2 = document.getElementById(`char-${l.to}`);
-        if (!e1 || !e2) return;
-        const r1 = e1.getBoundingClientRect(), r2 = e2.getBoundingClientRect();
-        const sameRow = Math.abs(r1.top - r2.top) < 35;
-        const d = sameRow
-          ? `M ${r1.right - cRect.left} ${r1.top + r1.height / 2 - cRect.top} L ${r2.left - cRect.left} ${r2.top + r2.height / 2 - cRect.top}`
-          : `M ${r1.left + r1.width / 2 - cRect.left} ${r1.bottom - cRect.top} C ${r1.left + r1.width / 2 - cRect.left} ${(r1.bottom + r2.top) / 2 - cRect.top}, ${r2.left + r2.width / 2 - cRect.left} ${(r1.bottom + r2.top) / 2 - cRect.top}, ${r2.left + r2.width / 2 - cRect.left} ${r2.top - cRect.top}`;
-        const col = l.type === 'marriage' ? '#d4af37' : l.type === 'secret' ? '#9b1c24' : '#64748b';
-        html += `<path d="${d}" fill="none" stroke="${col}" stroke-width="${l.type === 'marriage' ? 2.4 : 1.6}" ${l.type === 'secret' ? 'stroke-dasharray="5 4"' : ''} stroke-opacity="0.8" />`;
+      const z = state.familyZoom || 1;
+      const boxOf = (id) => {
+        const el = document.getElementById(`char-${id}`);
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        const left = (r.left - cRect.left) / z;
+        const top = (r.top - cRect.top) / z;
+        const width = r.width / z;
+        const height = r.height / z;
+        return { left, top, right: left + width, bottom: top + height, x: left + width / 2, midY: top + height / 2, width, height };
+      };
+      const curve = (x1, y1, x2, y2) => {
+        const my = (y1 + y2) / 2;
+        return `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${my.toFixed(1)}, ${x2.toFixed(1)} ${my.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+      };
+      const hLine = (a, b) => {
+        const left = a.x < b.x ? a : b;
+        const right = a.x < b.x ? b : a;
+        const y = (left.midY + right.midY) / 2;
+        return `M ${left.right.toFixed(1)} ${y.toFixed(1)} L ${right.left.toFixed(1)} ${y.toFixed(1)}`;
+      };
+      const sameRow = (a, b) => Math.abs(a.top - b.top) < 36;
+      const areCouple = (a, b) => FAMILY_LINKS.some((l) => (l.type === 'marriage' || l.type === 'secretunion') && ((l.from === a && l.to === b) || (l.from === b && l.to === a)));
+      let paths = '';
+      let labels = '';
+      const addLabel = (x, y, text) => {
+        if (!text) return;
+        const w = Math.min(360, Math.max(64, text.length * 5.35));
+        labels += `<g><rect x="${(x - w / 2).toFixed(1)}" y="${(y - 8).toFixed(1)}" width="${w.toFixed(1)}" height="16" rx="8" fill="#120e08" stroke="#d4af37" stroke-opacity="0.85"/><text x="${x.toFixed(1)}" y="${(y + 3.5).toFixed(1)}" text-anchor="middle" fill="#f3d078" font-size="9" font-family="Inter, sans-serif">${esc(text)}</text></g>`;
+      };
+      const paint = (d, color, width, dash) => {
+        paths += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" ${dash ? `stroke-dasharray="${dash}"` : ''} stroke-linecap="round"/>`;
+      };
+      const paintDouble = (x1, y1, x2, y2, color, dash) => {
+        const horizontal = Math.abs(x2 - x1) >= Math.abs(y2 - y1);
+        const ox = horizontal ? 0 : 2.2;
+        const oy = horizontal ? 2.2 : 0;
+        const d1 = horizontal
+          ? `M ${x1.toFixed(1)} ${(y1 - oy).toFixed(1)} L ${x2.toFixed(1)} ${(y2 - oy).toFixed(1)}`
+          : curve(x1 - ox, y1, x2 - ox, y2);
+        const d2 = horizontal
+          ? `M ${x1.toFixed(1)} ${(y1 + oy).toFixed(1)} L ${x2.toFixed(1)} ${(y2 + oy).toFixed(1)}`
+          : curve(x1 + ox, y1, x2 + ox, y2);
+        paint(d1, color, 1.7, dash);
+        paint(d2, color, 1.7, dash);
+      };
+
+      FAMILY_LINKS.filter((l) => l.type === 'marriage' || l.type === 'secretunion' || l.type === 'kin').forEach((l) => {
+        const a = boxOf(l.from);
+        const b = boxOf(l.to);
+        if (!a || !b) return;
+        if (l.type === 'kin') {
+          const d = sameRow(a, b) ? hLine(a, b) : curve(a.x, a.bottom, b.x, b.top);
+          paint(d, '#d4af37', 1.4, '2 4');
+          if (l.via) addLabel((a.x + b.x) / 2, (a.midY + b.midY) / 2 - 12, l.via[state.lang]);
+          return;
+        }
+        const color = l.type === 'secretunion' ? '#e11d48' : '#d4af37';
+        const dash = l.type === 'secretunion' ? '5 4' : '';
+        if (sameRow(a, b)) {
+          const left = a.x < b.x ? a : b;
+          const right = a.x < b.x ? b : a;
+          const y = (left.midY + right.midY) / 2;
+          paintDouble(left.right, y, right.left, y, color, dash);
+        } else {
+          const upper = a.top < b.top ? a : b;
+          const lower = upper === a ? b : a;
+          paintDouble(upper.x, upper.bottom, lower.x, lower.top, color, dash);
+        }
       });
-      svgGroup.innerHTML = html;
+
+      const genealogy = FAMILY_LINKS.filter((l) => l.type === 'parent' || l.type === 'descent' || l.type === 'foster' || l.type === 'secret');
+      const byChild = {};
+      genealogy.forEach((l) => { (byChild[l.to] = byChild[l.to] || []).push(l); });
+      const styleOf = (type) => {
+        if (type === 'secret') return { color: '#e11d48', dash: '5 4', width: 1.8 };
+        if (type === 'descent') return { color: '#d4af37', dash: '6 4', width: 1.8 };
+        if (type === 'foster') return { color: '#7eb8da', dash: '1.5 4', width: 1.7 };
+        return { color: '#cbd5e1', dash: '', width: 1.8 };
+      };
+      const drawGene = (fromId, toId, type, via) => {
+        const a = boxOf(fromId);
+        const b = boxOf(toId);
+        if (!a || !b) return;
+        const upper = a.bottom <= b.top + 8 ? a : b;
+        const lower = upper === a ? b : a;
+        const st = styleOf(type);
+        paint(curve(upper.x, upper.bottom, lower.x, lower.top), st.color, st.width, st.dash);
+        if (via) addLabel((upper.x + lower.x) / 2, (upper.bottom + lower.top) / 2, via[state.lang]);
+      };
+
+      Object.entries(byChild).forEach(([childId, links]) => {
+        const used = new Set();
+        ['parent', 'secret'].forEach((type) => {
+          const group = links.filter((l) => l.type === type);
+          if (group.length === 2 && areCouple(group[0].from, group[1].from)) {
+            const a = boxOf(group[0].from);
+            const b = boxOf(group[1].from);
+            const child = boxOf(childId);
+            if (a && b && child) {
+              const x = (a.x + b.x) / 2;
+              const y = Math.max(a.bottom, b.bottom);
+              const st = styleOf(type);
+              paint(curve(x, y, child.x, child.top), st.color, st.width, st.dash);
+            }
+            used.add(group[0]);
+            used.add(group[1]);
+          }
+        });
+        links.forEach((l) => {
+          if (used.has(l)) return;
+          drawGene(l.from, childId, l.type, l.via);
+        });
+      });
+
+      svgGroup.innerHTML = paths + labels;
     }
 
-    // Force-Directed Relationship Graph (HTML5 Canvas)
+
+    // Force-Directed Relationship Graph (HTML5 Canvas)    // Force-Directed Relationship Graph (HTML5 Canvas)
     let graphAnimId = null, draggedNode = null;
     const REL_COLORS = { ally: '#10b981', marriage: '#d4af37', betrayal: '#f97316', rival: '#e11d48', killed: '#ef4444' };
 
-    function initForceGraph() {
+    function initForceGraph(retry) {
       const filters = [
         { id: 'all', label: t('relAll') }, { id: 'ally', label: t('relAlly') },
         { id: 'marriage', label: t('relMarriage') }, { id: 'betrayal', label: t('relBetrayal') },
@@ -1826,8 +2201,21 @@
       `).join('');
 
       const canvas = document.getElementById('rel-graph-canvas');
+      if (!canvas) return;
+      if (!canvas.clientWidth && !retry) { requestAnimationFrame(() => initForceGraph(true)); return; }
       canvas.width = canvas.clientWidth || 860;
       canvas.height = 540;
+      if (GRAPH_NODES[0] && GRAPH_NODES[0].homeX == null) {
+        GRAPH_NODES.forEach((n) => { n.homeX = n.x; n.homeY = n.y; });
+      }
+      if (state.graphFitW !== canvas.width) {
+        GRAPH_NODES.forEach((n) => {
+          n.x = 46 + (n.homeX / 920) * (canvas.width - 92);
+          n.y = 40 + (n.homeY / 480) * (canvas.height - 80);
+          n.vx = 0; n.vy = 0;
+        });
+        state.graphFitW = canvas.width;
+      }
       const ctx = canvas.getContext('2d');
 
       function getPos(e) {
@@ -1913,9 +2301,12 @@
           ctx.lineWidth = isSel ? 3 : 1.5;
           ctx.stroke();
 
-          ctx.fillStyle = '#f8fafc';
-          ctx.font = '600 11px Cinzel, serif';
+          ctx.font = '600 12px Cinzel, serif';
           ctx.textAlign = 'center';
+          const tw = ctx.measureText(n.name).width;
+          ctx.fillStyle = 'rgba(7, 9, 15, 0.82)';
+          ctx.fillRect(n.x - tw / 2 - 6, n.y + 24, tw + 12, 16);
+          ctx.fillStyle = '#f8fafc';
           ctx.fillText(n.name, n.x, n.y + 36);
         });
 
@@ -2034,8 +2425,8 @@
                   </div>
                   <div class="text-[11px] text-slate-400">
                     ${state.lang === 'fi'
-                      ? `Balerionin säkäkorkeus (~24 m) on yli 13 kertaa aikuisen ihmisen pituus — pituus (~110 m) yli 60 ihmistä.`
-                      : `Balerion's shoulder height (~24 m) is over 13× a human's height — length (~110 m) is over 60 humans.`}
+                      ? `Suuntaa-antava arvio: kirjoissa ei ole tarkkoja mittoja. Tässä vertailussa Balerionin säkä (~24 m) on yli 13 kertaa aikuisen pituus.`
+                      : `Illustrative only: the books give no exact measurements. In this comparison Balerion's shoulder (~24 m) is over 13× an adult.`}
                   </div>
                 </div>
               </div>
@@ -2151,11 +2542,11 @@
               ${[wA, wB].map((w) => `
                 <div class="bg-obsidian/80 border border-borderDark rounded-2xl p-4 space-y-3 text-xs">
                   <h4 class="font-cinzel text-lg font-bold text-valyrianBright">${w.name[state.lang]}</h4>
-                  <div><span class="text-slate-500 uppercase">Years:</span> <span class="font-mono text-slate-200">${w.years}</span></div>
-                  <div><span class="text-slate-500 uppercase">Factions:</span> <span class="text-slate-200">${w.factions[state.lang]}</span></div>
-                  <div><span class="text-slate-500 uppercase">Dragons:</span> <span class="text-red-300 font-semibold">${w.dragons}</span></div>
-                  <div><span class="text-slate-500 uppercase">Key Battles:</span> <span class="text-slate-200">${w.battles[state.lang]}</span></div>
-                  <div class="pt-2 border-t border-borderDark"><span class="text-valyrian uppercase font-semibold">Outcome:</span> <p class="text-slate-300 mt-1">${w.outcome[state.lang]}</p></div>
+                  <div><span class="text-slate-500 uppercase">${state.lang === 'fi' ? 'Vuodet' : 'Years'}:</span> <span class="font-mono text-slate-200">${w.years}</span></div>
+                  <div><span class="text-slate-500 uppercase">${state.lang === 'fi' ? 'Osapuolet' : 'Factions'}:</span> <span class="text-slate-200">${w.factions[state.lang]}</span></div>
+                  <div><span class="text-slate-500 uppercase">${state.lang === 'fi' ? 'Lohikäärmeet' : 'Dragons'}:</span> <span class="text-red-300 font-semibold">${w.dragons}</span></div>
+                  <div><span class="text-slate-500 uppercase">${state.lang === 'fi' ? 'Taistelut' : 'Battles'}:</span> <span class="text-slate-200">${w.battles[state.lang]}</span></div>
+                  <div class="pt-2 border-t border-borderDark"><span class="text-valyrian uppercase font-semibold">${state.lang === 'fi' ? 'Lopputulos' : 'Outcome'}:</span> <p class="text-slate-300 mt-1">${w.outcome[state.lang]}</p></div>
                 </div>
               `).join('')}
             </div>
@@ -2180,7 +2571,7 @@
 
       let list = WORKS.filter((w) => state.archiveFormat === 'all' || w.format === state.archiveFormat);
       if (state.archiveSort === 'targaryen') list = list.filter((w) => w.targaryen);
-      list.sort((a, b) => state.archiveSort === 'release' ? a.releaseYear - b.releaseYear : a.chronoOrder - b.chronoOrder);
+      list.sort((a, b) => state.archiveSort === 'release' ? ((a.releaseYear || 9999) - (b.releaseYear || 9999)) : a.chronoOrder - b.chronoOrder);
 
       document.getElementById('archive-grid').innerHTML = list.map((w) => {
         const checked = state.watchedWorks.includes(w.id);
@@ -2191,7 +2582,7 @@
                 <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleWatchedWork('${w.id}')" class="mt-1 w-4 h-4 accent-valyrian cursor-pointer" />
                 <div>
                   <h3 class="font-cinzel text-sm font-bold ${checked ? 'text-emerald-300 line-through opacity-80' : 'text-slate-100'}">${w.title[state.lang]}</h3>
-                  <div class="text-[11px] font-mono text-valyrianBright mt-0.5">${w.inUniverse} · ${w.releaseLabel}</div>
+                  <div class="text-[11px] font-mono text-valyrianBright mt-0.5">${w.inUniverse} · ${(w.releaseLabel && w.releaseLabel.fi) ? w.releaseLabel[state.lang] : w.releaseLabel}</div>
                 </div>
               </label>
               ${getFormatBadge(w.format)}
@@ -2205,7 +2596,7 @@
     function toggleWatchedWork(id) {
       if (state.watchedWorks.includes(id)) state.watchedWorks = state.watchedWorks.filter((x) => x !== id);
       else state.watchedWorks.push(id);
-      localStorage.setItem('got_watched_v3', JSON.stringify(state.watchedWorks));
+      safeSave('got_watched_v3', state.watchedWorks);
       renderArchiveView();
     }
 
@@ -2247,7 +2638,7 @@
           const passed = state.quizScore === cat.questions.length;
           if (passed && !state.forgedLinks.includes(cat.id)) {
             state.forgedLinks.push(cat.id);
-            localStorage.setItem('got_chain_v3', JSON.stringify(state.forgedLinks));
+            safeSave('got_chain_v3', state.forgedLinks);
             renderHeaderAndLabels();
           }
           area.innerHTML = `
@@ -2287,7 +2678,7 @@
     }
     function resetMaesterChain() {
       state.forgedLinks = [];
-      localStorage.setItem('got_chain_v3', '[]');
+      safeSave('got_chain_v3', []);
       state.activeQuizCat = null;
       renderHeaderAndLabels();
       renderQuizView();
@@ -2464,13 +2855,14 @@
           ctx.moveTo(x1, y1 - 3); ctx.lineTo(x2, y2 - 3);
           ctx.moveTo(x1, y1 + 3); ctx.lineTo(x2, y2 + 3);
           ctx.stroke();
-        } else if (type === 'secret') {
+        } else if (type === 'secret' || type === 'descent') {
           ctx.lineWidth = 2.2;
           ctx.setLineDash([7, 5]);
           ctx.beginPath();
           ctx.moveTo(x1, y1);
           ctx.bezierCurveTo(x1, (y1 + y2) / 2, x2, (y1 + y2) / 2, x2, y2);
           ctx.stroke();
+          ctx.setLineDash([]);
         } else {
           ctx.lineWidth = 2;
           ctx.beginPath();
@@ -2479,6 +2871,21 @@
           ctx.bezierCurveTo(x1, midY, x2, midY, x2, y2);
           ctx.stroke();
         }
+        ctx.restore();
+      }
+
+      function drawMidLabel(x, y, text) {
+        ctx.save();
+        ctx.font = '600 14px Inter, sans-serif';
+        const w = Math.min(ctx.measureText(text).width + 18, W * 0.42);
+        ctx.fillStyle = 'rgba(8, 8, 12, 0.9)';
+        ctx.strokeStyle = th.accent;
+        ctx.lineWidth = 1;
+        ctx.fillRect(x - w / 2, y - 12, w, 20);
+        ctx.strokeRect(x - w / 2, y - 12, w, 20);
+        ctx.fillStyle = th.bright;
+        ctx.textAlign = 'center';
+        ctx.fillText(text, x, y + 3);
         ctx.restore();
       }
 
@@ -2559,8 +2966,8 @@
         drawConnector(W * 0.26 + nW / 2, yAt(0), W * 0.50 - nW / 2, yAt(0), 'marriage', th.bright);
         drawConnector(W * 0.50 + nW / 2, yAt(0), W * 0.74 - nW / 2, yAt(0), 'marriage', th.bright);
         // Gen 0 -> 1 -> 2
-        drawConnector(W * 0.50, yAt(0) + nH / 2, W * 0.50, yAt(1) - nH / 2, 'parent', th.accent);
-        drawConnector(W * 0.50, yAt(1) + nH / 2, W * 0.50, yAt(2) - nH / 2, 'parent', th.accent);
+        drawConnector(W * 0.50, yAt(0) + nH / 2, W * 0.50, yAt(1) - nH / 2, 'descent', th.accent);
+        drawConnector(W * 0.50, yAt(1) + nH / 2, W * 0.50, yAt(2) - nH / 2, 'descent', th.accent);
         // Gen 2 -> 3 (Viserys I -> Rhaenyra) + Rhaenyra == Daemon
         drawConnector(W * 0.50, yAt(2) + nH / 2, W * 0.36, yAt(3) - nH / 2, 'parent', th.accent);
         drawConnector(W * 0.36 + nW / 2, yAt(3), W * 0.64 - nW / 2, yAt(3), 'marriage', th.bright);
@@ -2568,8 +2975,8 @@
         drawConnector(W * 0.50, yAt(3) + 6, W * 0.36, yAt(4) - nH / 2, 'parent', th.accent);
         drawConnector(W * 0.50, yAt(3) + 6, W * 0.64, yAt(4) - nH / 2, 'parent', th.accent);
         // Gen 4 -> 5 -> 6
-        drawConnector(W * 0.64, yAt(4) + nH / 2, W * 0.50, yAt(5) - nH / 2, 'parent', th.accent);
-        drawConnector(W * 0.50, yAt(5) + nH / 2, W * 0.50, yAt(6) - nH / 2, 'parent', th.accent);
+        drawConnector(W * 0.64, yAt(4) + nH / 2, W * 0.50, yAt(5) - nH / 2, 'descent', th.accent);
+        drawConnector(W * 0.50, yAt(5) + nH / 2, W * 0.50, yAt(6) - nH / 2, 'descent', th.accent);
         // Gen 6 -> 7 (Aerys II -> Rhaegar, Viserys, Daenerys)
         drawConnector(W * 0.50, yAt(6) + nH / 2, W * 0.42, yAt(7) - nH / 2, 'parent', th.accent);
         drawConnector(W * 0.50, yAt(6) + nH / 2, W * 0.63, yAt(7) - nH / 2, 'parent', th.accent);
@@ -2602,6 +3009,10 @@
         drawTreeNode(W * 0.83, yAt(7), smallW, nH, 'Daenerys', fi ? 'Lohikäärmeiden äiti' : 'Mother of Dragons', { crown: true, border: '#e11d48', glow: true });
 
         drawTreeNode(W * 0.50, yAt(8), nW + 80, nH + 4, 'Jon Snow (Aegon Targaryen)', fi ? 'Jään ja tulen laulu · 283 AC –' : 'A Song of Ice & Fire · 283 AC –', { border: th.bright, glow: true, titleColor: th.bright });
+        drawMidLabel(W * 0.62, (yAt(0) + yAt(1)) / 2, 'Aenys I');
+        drawMidLabel(W * 0.62, (yAt(1) + yAt(2)) / 2, 'Baelon');
+        drawMidLabel(W * 0.72, (yAt(4) + yAt(5)) / 2, fi ? '4 sukupolvea' : '4 generations');
+        drawMidLabel(W * 0.66, (yAt(5) + yAt(6)) / 2, 'Jaehaerys II');
 
         // Legend Footer
         ctx.fillStyle = th.muted;
@@ -2651,7 +3062,7 @@
 
         // Top Root: King Viserys I
         drawConnector(W / 2, y0 + nH / 2, W * 0.25, y1 - nH / 2, 'parent', '#e11d48');
-        drawConnector(W / 2, y0 + nH / 2, W * 0.75, y1 - nH / 2, 'parent', '#10b981');
+        drawConnector(W / 2, y0, W * 0.75, y2, 'marriage', '#d4af37');
         drawTreeNode(W / 2, y0, nW + 50, nH, 'Viserys I', fi ? 'Hallitsi 103–129 AC' : 'Reigned 103–129 AC', { crown: true, border: th.bright, glow: true });
 
         // Faction Headers
@@ -2681,7 +3092,7 @@
 
         const xsW = isWide ? 140 : 114;
         drawTreeNode(W * 0.10, y4, xsW, nH, 'Baela', 'Targaryen', { border: '#e11d48', dragon: 'Moondancer' });
-        drawTreeNode(W * 0.21, y4, xsW, nH, 'Rhaena', 'Targaryen', { border: '#e11d48', dragon: 'Morning' });
+        drawTreeNode(W * 0.21, y4, xsW, nH, 'Rhaena', 'Targaryen', { border: '#e11d48', dragon: fi ? 'Morning (myöh.)' : 'Morning (later)' });
         drawTreeNode(W * 0.32, y4, xsW, nH, 'Aegon III', '131–157 AC', { crown: true, border: th.bright });
         drawTreeNode(W * 0.43, y4, xsW, nH, 'Viserys II', '171–172 AC', { crown: true, border: th.bright });
 
@@ -2852,10 +3263,13 @@
     function openEventModal(id) {
       const ev = EVENTS.find((e) => e.id === id);
       if (!ev) return;
+      state._lastFocus = document.activeElement;
       state.activeModal = id;
       state.modalCanonTab = 'tv';
       renderEventModal();
       document.getElementById('detail-modal').classList.remove('hidden');
+      const closeBtn = document.getElementById('modal-close');
+      if (closeBtn) closeBtn.focus();
     }
 
     function renderEventModal() {
@@ -2868,7 +3282,7 @@
 
       document.getElementById('modal-content').innerHTML = `
         <div>
-          <h2 class="font-cinzel text-xl sm:text-2xl font-bold text-valyrianBright leading-snug">${ev.title[state.lang]}</h2>
+          <h2 id="modal-heading" class="font-cinzel text-xl sm:text-2xl font-bold text-valyrianBright leading-snug">${esc(ev.title[state.lang])}</h2>
           <p class="font-serifBody text-lg text-slate-200 mt-2 leading-relaxed">${ev.summary[state.lang]}</p>
         </div>
 
@@ -2916,6 +3330,7 @@
     function closeModal() {
       document.getElementById('detail-modal').classList.add('hidden');
       state.activeModal = null;
+      if (state._lastFocus && state._lastFocus.focus) state._lastFocus.focus();
     }
 
     // =========================================================================
@@ -2923,6 +3338,8 @@
     // =========================================================================
     function switchView(view) {
       state.activeView = view;
+      const nextHash = '#' + view;
+      if (location.hash !== nextHash) history.replaceState(null, '', nextHash);
       ['tree', 'map', 'family', 'registries', 'archive', 'quiz', 'posters'].forEach((v) => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
       });
@@ -2944,7 +3361,9 @@
     function toggleLanguage() {
       state.lang = state.lang === 'fi' ? 'en' : 'fi';
       switchView(state.activeView);
-      if (state.activeModal) renderEventModal();
+      if (!state.activeModal) return;
+      if (String(state.activeModal).startsWith('char:')) openCharacterModal(state.activeModal.slice(5));
+      else renderEventModal();
     }
 
     function setArchiveSort(val) { state.archiveSort = val; renderArchiveView(); }
@@ -2961,40 +3380,125 @@
       }, 100);
     }
 
-    // Global Search
+    const VIEWS = ['tree', 'map', 'family', 'registries', 'archive', 'quiz', 'posters'];
+
+    function applyMapTransform() {
+      const svg = document.getElementById('westeros-map-svg');
+      if (!svg) return;
+      svg.style.transform = `translate(${state.mapPanX || 0}px, ${state.mapPanY || 0}px) scale(${state.mapZoom || 1})`;
+    }
+
+    function bindMapGestures() {
+      const vp = document.getElementById('map-viewport');
+      if (!vp || vp.dataset.bound) return;
+      vp.dataset.bound = '1';
+      let drag = null;
+      vp.addEventListener('pointerdown', (e) => {
+        if (e.target.closest && e.target.closest('.map-marker')) return;
+        if ((state.mapZoom || 1) <= 1) return;
+        drag = { x: e.clientX - (state.mapPanX || 0), y: e.clientY - (state.mapPanY || 0) };
+        vp.classList.add('panning');
+        vp.setPointerCapture(e.pointerId);
+      });
+      vp.addEventListener('pointermove', (e) => {
+        if (!drag) return;
+        state.mapPanX = e.clientX - drag.x;
+        state.mapPanY = e.clientY - drag.y;
+        const maxX = vp.clientWidth * ((state.mapZoom || 1) - 1) + 24;
+        const maxY = vp.clientHeight * ((state.mapZoom || 1) - 1) + 24;
+        state.mapPanX = Math.max(-maxX, Math.min(24, state.mapPanX));
+        state.mapPanY = Math.max(-maxY, Math.min(24, state.mapPanY));
+        applyMapTransform();
+      });
+      const end = () => { drag = null; vp.classList.remove('panning'); };
+      vp.addEventListener('pointerup', end);
+      vp.addEventListener('pointercancel', end);
+      vp.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        zoomMap(e.deltaY < 0 ? 1.08 : 0.92);
+      }, { passive: false });
+    }
+
+    function boot() {
+      if (window.__chronicleBooted) return;
+      window.__chronicleBooted = true;
+      initAmbientParticles();
+      animateAmbient();
+      bindMapGestures();
+      renderHeaderAndLabels();
+      const hash = (location.hash || '').replace('#', '');
+      if (VIEWS.includes(hash)) switchView(hash);
+      else {
+        renderTreeView();
+        if (location.hash !== '#tree') history.replaceState(null, '', '#tree');
+      }
+    }
+
     const searchInput = document.getElementById('global-search');
     const searchDropdown = document.getElementById('search-results');
     searchInput.addEventListener('input', (e) => {
       const q = e.target.value.trim().toLowerCase();
       if (!q) { searchDropdown.classList.add('hidden'); return; }
       const res = [];
+      const hit = (bag) => bag.fi.toLowerCase().includes(q) || bag.en.toLowerCase().includes(q);
       EVENTS.forEach((ev) => {
-        if (ev.title.fi.toLowerCase().includes(q) || ev.title.en.toLowerCase().includes(q)) res.push({ type: 'EVENT', label: ev.title[state.lang], fn: `jumpToEvent('${ev.id}')` });
+        if (hit(ev.title)) res.push({ type: state.lang === 'fi' ? 'TAPAHTUMA' : 'EVENT', label: ev.title[state.lang], fn: `jumpToEvent('${ev.id}')` });
+      });
+      Object.values(CHARACTERS).forEach((c) => {
+        if (c.name.toLowerCase().includes(q)) res.push({ type: state.lang === 'fi' ? 'SUKU' : 'HOUSE', label: c.name, fn: `openCharacterFromSearch('${c.id}')` });
       });
       Object.values(LOCATIONS).forEach((loc) => {
-        if (loc.name.fi.toLowerCase().includes(q) || loc.name.en.toLowerCase().includes(q)) res.push({ type: 'MAP', label: `📍 ${loc.name[state.lang]}`, fn: `jumpToMapLocation('${loc.id}')` });
+        if (hit(loc.name)) res.push({ type: state.lang === 'fi' ? 'KARTTA' : 'MAP', label: loc.name[state.lang], fn: `jumpToMapLocation('${loc.id}')` });
       });
       DRAGONS.forEach((d) => {
-        if (d.name.fi.toLowerCase().includes(q) || d.name.en.toLowerCase().includes(q)) res.push({ type: 'DRAGON', label: `🐉 ${d.name[state.lang]}`, fn: `switchView('registries');setRegistryTab('dragons')` });
+        if (hit(d.name)) res.push({ type: state.lang === 'fi' ? 'LOHIKÄÄRME' : 'DRAGON', label: d.name[state.lang], fn: `switchView('registries');setRegistryTab('dragons')` });
+      });
+      SWORDS.forEach((s) => {
+        if (s.name.toLowerCase().includes(q)) res.push({ type: state.lang === 'fi' ? 'MIEKKA' : 'SWORD', label: s.name, fn: `switchView('registries');setRegistryTab('swords')` });
+      });
+      WORKS.forEach((w) => {
+        if (hit(w.title)) res.push({ type: state.lang === 'fi' ? 'TEOS' : 'WORK', label: w.title[state.lang], fn: `switchView('archive')` });
       });
       searchDropdown.innerHTML = res.length
-        ? res.slice(0, 8).map((r) => `<button onclick="${r.fn};document.getElementById('search-results').classList.add('hidden');document.getElementById('global-search').value=''" class="w-full text-left px-3 py-2 hover:bg-surfaceHover flex justify-between text-xs"><span class="text-slate-200">${r.label}</span><span class="text-[10px] text-valyrian">${r.type}</span></button>`).join('')
+        ? res.slice(0, 8).map((r) => `<button type="button" onclick="${r.fn};document.getElementById('search-results').classList.add('hidden');document.getElementById('global-search').value=''" class="w-full text-left px-3 py-2 hover:bg-surfaceHover flex justify-between gap-3 text-xs"><span class="text-slate-200">${esc(r.label)}</span><span class="text-[10px] text-valyrian shrink-0">${esc(r.type)}</span></button>`).join('')
         : `<div class="p-3 text-xs text-slate-400 text-center">${t('noResults')}</div>`;
       searchDropdown.classList.remove('hidden');
     });
 
+    function openCharacterFromSearch(id) {
+      switchView('family');
+      setFamilySubView('tree');
+      setTimeout(() => openCharacterModal(id), 90);
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#global-search') && !e.target.closest('#search-results')) searchDropdown.classList.add('hidden');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('detail-modal');
+        if (modal && !modal.classList.contains('hidden')) closeModal();
+        else searchDropdown.classList.add('hidden');
+      }
+      if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement && document.activeElement.tagName) || '')) {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+    window.addEventListener('hashchange', () => {
+      const hash = (location.hash || '').replace('#', '');
+      if (VIEWS.includes(hash) && hash !== state.activeView) switchView(hash);
+    });
     window.addEventListener('resize', () => {
       initAmbientParticles();
       if (state.activeView === 'tree') drawTreeConnectors();
-      if (state.activeView === 'family' && state.familySubView === 'tree') drawFamilyConnectors();
+      if (state.activeView === 'family' && state.familySubView === 'tree') applyFamilyZoom();
+      if (state.activeView === 'family' && state.familySubView === 'graph') state.graphFitW = 0;
     });
 
-    window.addEventListener('DOMContentLoaded', () => {
-      initAmbientParticles();
-      animateAmbient();
-      renderHeaderAndLabels();
-      renderTreeView();
-    });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+
   </script>
 </body>
 </html>
